@@ -1,0 +1,14 @@
+#!name = Split DNS
+#!desc = 自定义域名使用系统 DNS，实现内外网访问自动切换
+#!author = luluape
+#!tag = 网络工具,DNS
+#!type = normal
+
+[General]
+{{GENERAL}}
+
+[Host]
+{{HOST_MAP}}
+
+[Rule]
+{{RULES}}
