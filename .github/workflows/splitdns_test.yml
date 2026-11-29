@@ -1,0 +1,50 @@
+name: Split DNS Tests
+
+on:
+  push:
+    branches:
+      - main
+      - feat/loon-home-network
+    paths:
+      - 'Plugins/Loon/SplitDNS/**'
+      - '.github/workflows/splitdns_test.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Plugins/Loon/SplitDNS/**'
+      - '.github/workflows/splitdns_test.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20', '22', '24']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check Plugins/Loon/SplitDNS/generator.js
+          node --check Plugins/Loon/SplitDNS/generator.test.js
+          node --check Plugins/Loon/SplitDNS/app.js
+
+      - name: Run Split DNS regression tests
+        run: node --test Plugins/Loon/SplitDNS/generator.test.js
