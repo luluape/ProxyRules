@@ -1,0 +1,19 @@
+#!name = Split DNS
+#!desc = 自定义域名使用系统 DNS，实现内外网访问自动切换
+#!author = luluape
+#!date = 2026-11-29
+#!tag = 网络工具,DNS
+#!type = normal
+
+[Argument]
+domain = input,"example.com",type=string,tag=自定义域名,desc=填写根域名 不包含协议和端口
+
+[General]
+real-ip = ${domain}, *.${domain}
+
+[Host]
+${domain} = server:system
+*.${domain} = server:system
+
+[Rule]
+DOMAIN-SUFFIX,${domain},DIRECT
