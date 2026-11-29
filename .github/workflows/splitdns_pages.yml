@@ -1,0 +1,79 @@
+name: Split DNS Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Plugins/Loon/SplitDNS/**'
+      - '.github/workflows/splitdns_pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: splitdns-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Prepare static website
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare deployment files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SRC="Plugins/Loon/SplitDNS"
+          DEST="_site"
+
+          mkdir -p "$DEST"
+
+          for FILE in \
+            index.html \
+            style.css \
+            app.js \
+            generator.js \
+            SplitDNS.template
+          do
+            test -s "$SRC/$FILE"
+            cp "$SRC/$FILE" "$DEST/$FILE"
+          done
+
+          test "$(find "$DEST" -type f | wc -l)" -eq 5
+
+          echo "Deployment files:"
+          ls -lh "$DEST"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy Split DNS
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
