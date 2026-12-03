@@ -1,4 +1,4 @@
-// Generated at (UTC): 2026-12-02T15:29:59Z
+// Generated at (UTC): 2026-12-03T20:06:07Z
 
 /*
 Higanoneko 的 Substore 订阅转换脚本
