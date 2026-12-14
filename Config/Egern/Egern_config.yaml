@@ -2,7 +2,7 @@
 # Replace the placeholder subscription URL with your own Egern-compatible HTTPS URL.
 # Never commit a personalized copy of this file to a public repository.
 
-# Generated at (UTC): 2026-12-13T07:54:12Z
+# Generated at (UTC): 2026-12-14T08:30:43Z
 
 dns:
     bootstrap:
