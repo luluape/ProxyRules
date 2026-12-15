@@ -16,7 +16,6 @@ domain_set:
 - cbsplaylistserver.aws.syncbak.com
 domain_suffix_set:
 - fox.com
-- hulu.jp
 - hulu.tv
 - hulu.us
 - sho.com
@@ -25,7 +24,6 @@ domain_suffix_set:
 - pluto.tv
 - dnitv.com
 - foxdcg.com
-- happyon.jp
 - huluim.com
 - uplynk.com
 - foxplus.com
@@ -33,7 +31,6 @@ domain_suffix_set:
 - cbsivideo.com
 - disco-api.com
 - encoretvb.com
-- hjholdings.jp
 - peacocktv.com
 - cbsaavideo.com
 - hulustream.com
