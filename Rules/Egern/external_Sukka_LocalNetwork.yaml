@@ -1,16 +1,3 @@
-domain_set:
-- 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
-- unifi
-- pi.hole
-- aterm.me
-- ntt.setup
-- homerouter.cpe
-- mobile.hotspot
-- router.asus.com
-- repeater.asus.com
-- console.gl-inet.com
-- instant.arubanetworks.com
-- setmeup.arubanetworks.com
 domain_suffix_set:
 - lan
 - home
@@ -50,3 +37,15 @@ domain_suffix_set:
 - 168.192.in-addr.arpa
 - 254.169.in-addr.arpa
 - huaweimobilewifi.com
+domain_set:
+- unifi
+- pi.hole
+- aterm.me
+- ntt.setup
+- homerouter.cpe
+- mobile.hotspot
+- router.asus.com
+- repeater.asus.com
+- console.gl-inet.com
+- instant.arubanetworks.com
+- setmeup.arubanetworks.com

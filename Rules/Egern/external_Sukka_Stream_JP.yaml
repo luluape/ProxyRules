@@ -1,6 +1,3 @@
-domain_set:
-- 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
-- ds-linear-abematv.akamaized.net
 domain_suffix_set:
 - dmm.com
 - hulu.jp
@@ -26,6 +23,8 @@ domain_suffix_set:
 - dmm-extension.com
 - dokusho-ojikan.jp
 - location-plus.nhk.jp
+domain_set:
+- ds-linear-abematv.akamaized.net
 user_agent_set:
 - AbemaTV*
 - Niconico*
