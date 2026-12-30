@@ -139,6 +139,11 @@ function ObjKA(i) {
 }
 
 function operator(pro) {
+  // &hideInfo removes quota, reset, expiration and client notices before renaming.
+  if (/^(true|1)$/i.test(String(inArg.hideInfo))) {
+    const notice = /剩余流量|下次重置|套餐到期|(?:clash\s*(?:meta|verge)|shadowrocket|小火箭)\s*客户端/i;
+    pro = pro.filter(p => !notice.test(p.name || ""));
+  }
   const Allmap = {};
   const outList = getList(outputName);
   let inputList,
