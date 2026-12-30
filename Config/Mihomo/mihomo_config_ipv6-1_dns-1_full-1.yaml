@@ -1,4 +1,4 @@
-# Generated at (UTC): 2026-12-30T09:29:27Z
+# Generated at (UTC): 2026-12-30T09:35:31Z
 
 # Update Date: 2026.09.25 13:30
 # author: Higanoneko
@@ -28,6 +28,8 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-range6: '2001:2::/64'
   default-nameserver:
+    - 223.5.5.5
+    - 223.6.6.6
     - 119.29.29.29
     - '2402:4e00::'
     - 1.1.1.1
@@ -35,19 +37,15 @@ dns:
     - 8.8.8.8
     - 2001:4860:4860::8888
   direct-nameserver:
+    - https://223.5.5.5/dns-query
     - https://doh.pub/dns-query
   proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
     - https://doh.pub/dns-query
   nameserver:
+    - https://223.5.5.5/dns-query
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
-  nameserver-policy:
-    mesu.apple.com: https://223.5.5.5/dns-query
-    swscan.apple.com: https://223.5.5.5/dns-query
-    swquery.apple.com: https://223.5.5.5/dns-query
-    swdownload.apple.com: https://223.5.5.5/dns-query
-    swcdn.apple.com: https://223.5.5.5/dns-query
-    swdist.apple.com: https://223.5.5.5/dns-query
   fake-ip-filter:
     - '*.lan'
     - '*.localdomain'
