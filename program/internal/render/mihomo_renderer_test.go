@@ -81,6 +81,11 @@ func TestRenderStandardConfigPreservesHeadDNSFields(t *testing.T) {
 			t.Fatalf("expected %s in standard dns config", marker)
 		}
 	}
+	for _, host := range []string{"mesu.apple.com", "swscan.apple.com", "swquery.apple.com", "swdownload.apple.com", "swcdn.apple.com", "swdist.apple.com"} {
+		if !strings.Contains(content, "\n    "+host+": https://223.5.5.5/dns-query\n") || !strings.Contains(content, "\n    - "+host+"\n") {
+			t.Fatalf("expected AliDNS policy and fake IP exclusion for %s", host)
+		}
+	}
 }
 
 func TestRenderStandardConfigWithoutDNSOrSniffer(t *testing.T) {
