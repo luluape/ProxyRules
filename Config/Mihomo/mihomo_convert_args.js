@@ -206,7 +206,7 @@ function main(config) {
 function applyVergeRouting(config) {
     const groups = config["proxy-groups"] || [];
     const names = groups.map(g => g.name);
-    if (names[0] === "分流模式" && config.rules && config.rules.includes("MATCH,分流模式")) return config;
+    if (names[0] === "选择代理" && config.rules && config.rules.includes("RULE-SET,LS_Proxy,手动选择")) return config;
     const providers = Object.assign({}, config["rule-providers"]);
     const original = config.rules || [];
     const required = ["选择代理", "手动选择", "AI", "Google", "YouTube", "Microsoft", "Apple", "Global Media", "Game", "Steam", "直接连接"];
@@ -231,7 +231,6 @@ function applyVergeRouting(config) {
         children.get(parent).push(group);
         if (domains) domains.split(" ").forEach(d => rules.push("DOMAIN-SUFFIX," + d + "," + name));
     }
-    add("通用代理", "手动选择");
     add("OpenAI", "AI", "chatgpt.com openai.com oaistatic.com oaiusercontent.com");
     add("OpenAI API", "OpenAI", "api.openai.com platform.openai.com");
     add("Claude", "AI", "claude.ai claude.com anthropic.com claudeusercontent.com");
@@ -244,32 +243,32 @@ function applyVergeRouting(config) {
     add("Cursor", "AI", "cursor.com cursor.sh cursorapi.com");
     add("Hugging Face", "AI", "huggingface.co hf.co huggingface.com");
     add("Ollama", "AI", "ollama.com ollama.ai");
-    add("GitHub", "通用代理", "github.com github.io githubusercontent.com githubassets.com");
+    add("GitHub", "手动选择", "github.com github.io githubusercontent.com githubassets.com");
     add("GitHub Copilot", "GitHub", "githubcopilot.com copilot-proxy.githubusercontent.com");
     add("GitHub 下载", "GitHub", "objects.githubusercontent.com release-assets.githubusercontent.com codeload.github.com github-releases.githubusercontent.com");
     add("GitHub Raw", "GitHub", "raw.githubusercontent.com");
-    add("GitLab", "通用代理", "gitlab.com gitlab.io gitlab-static.net");
-    add("Docker", "通用代理", "docker.com docker.io dockerhub.com");
+    add("GitLab", "手动选择", "gitlab.com gitlab.io gitlab-static.net");
+    add("Docker", "手动选择", "docker.com docker.io dockerhub.com");
     add("Docker 镜像", "Docker", "registry-1.docker.io auth.docker.io production.cloudflare.docker.com");
     add("GHCR", "GitHub", "ghcr.io pkg-containers.githubusercontent.com");
-    add("PyPI", "通用代理", "pypi.org pythonhosted.org");
-    add("npm", "通用代理", "npmjs.org npmjs.com yarnpkg.com");
-    add("Homebrew", "通用代理", "brew.sh");
-    add("Cloudflare 控制台", "通用代理", "dash.cloudflare.com api.cloudflare.com developers.cloudflare.com");
-    add("Tailscale", "通用代理", "tailscale.com");
-    add("Discord", "通用代理", "discord.com discord.gg discordapp.com discordapp.net discord.media");
-    add("X Twitter", "通用代理", "x.com twitter.com twimg.com t.co");
-    add("Reddit", "通用代理", "reddit.com redd.it redditmedia.com redditstatic.com");
-    add("Facebook", "通用代理", "facebook.com fbcdn.net fb.com");
-    add("Instagram", "通用代理", "instagram.com cdninstagram.com");
-    add("WhatsApp", "通用代理", "whatsapp.com whatsapp.net wa.me");
-    add("Messenger", "通用代理", "messenger.com m.me");
-    add("LINE", "通用代理", "line.me line-apps.com line-scdn.net");
-    add("Signal", "通用代理", "signal.org signal.art");
-    add("Slack", "通用代理", "slack.com slack-edge.com slack-msgs.com");
-    add("Zoom", "通用代理", "zoom.us zoom.com zoomcdn.net");
-    add("Notion", "通用代理", "notion.so notion.site notion.com notion-static.com");
-    add("Dropbox", "通用代理", "dropbox.com dropboxapi.com dropboxusercontent.com");
+    add("PyPI", "手动选择", "pypi.org pythonhosted.org");
+    add("npm", "手动选择", "npmjs.org npmjs.com yarnpkg.com");
+    add("Homebrew", "手动选择", "brew.sh");
+    add("Cloudflare 控制台", "手动选择", "dash.cloudflare.com api.cloudflare.com developers.cloudflare.com");
+    add("Tailscale", "手动选择", "tailscale.com");
+    add("Discord", "手动选择", "discord.com discord.gg discordapp.com discordapp.net discord.media");
+    add("X Twitter", "手动选择", "x.com twitter.com twimg.com t.co");
+    add("Reddit", "手动选择", "reddit.com redd.it redditmedia.com redditstatic.com");
+    add("Facebook", "手动选择", "facebook.com fbcdn.net fb.com");
+    add("Instagram", "手动选择", "instagram.com cdninstagram.com");
+    add("WhatsApp", "手动选择", "whatsapp.com whatsapp.net wa.me");
+    add("Messenger", "手动选择", "messenger.com m.me");
+    add("LINE", "手动选择", "line.me line-apps.com line-scdn.net");
+    add("Signal", "手动选择", "signal.org signal.art");
+    add("Slack", "手动选择", "slack.com slack-edge.com slack-msgs.com");
+    add("Zoom", "手动选择", "zoom.us zoom.com zoomcdn.net");
+    add("Notion", "手动选择", "notion.so notion.site notion.com notion-static.com");
+    add("Dropbox", "手动选择", "dropbox.com dropboxapi.com dropboxusercontent.com");
     add("Google 搜索", "Google", "www.google.com encrypted.google.com search.google.com");
     add("Google Drive", "Google", "drive.google.com docs.google.com drive.usercontent.google.com googledrive.com");
     add("Gmail", "Google", "mail.google.com gmail.com googlemail.com gmail.googleapis.com");
@@ -344,27 +343,20 @@ function applyVergeRouting(config) {
         providers[key] = {type:"http", behavior:"domain", format:"yaml", interval:86400,
             url:"https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/" + file + ".txt",
             path:"./ruleset/" + key + ".yaml"};
-        out.push("RULE-SET," + key + ",通用代理");
+        out.push("RULE-SET," + key + ",手动选择");
     }
-    // A single live selector controls both the proxy-only list and fallback.
-    out.push("RULE-SET,LS_Proxy,分流模式","GEOIP,CN,直接连接","MATCH,分流模式");
-    const modes = [
-        {name:"分流模式", type:"select", proxies:["白名单模式","黑名单模式"]},
-        {name:"黑名单模式", type:"select", hidden:true, proxies:["DIRECT"]},
-        {name:"白名单模式", type:"select", hidden:true, proxies:["通用代理"]}
-    ];
-    for (const g of modes) {
-        if (names.includes(g.name) || (config.proxies || []).some(p => p.name === g.name))
-            throw Error("Duplicate group " + g.name);
-    }
+    out.push("RULE-SET,LS_Proxy,手动选择","GEOIP,CN,直接连接","MATCH,选择代理");
+    // Use the manual exit unless the client restores a previous selection.
+    const fallback = groups.find(g => g.name === "选择代理");
+    fallback.proxies = ["手动选择"].concat(choices.filter(n => n !== "手动选择"));
     // Display child selectors directly after their parent.
-    const panel = [modes[0]];
+    const panel = [];
     function append(group) {
         panel.push(group);
         for (const child of children.get(group.name) || []) append(child);
     }
     groups.forEach(append);
-    config["proxy-groups"] = panel.concat(modes.slice(1));
+    config["proxy-groups"] = panel;
     config["rule-providers"] = providers;
     config.rules = out;
     return config;

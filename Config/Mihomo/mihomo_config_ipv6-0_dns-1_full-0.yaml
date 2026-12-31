@@ -173,44 +173,25 @@ geox-url:
   asn: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb
 
 proxy-groups:
-- name: 分流模式
-  type: select
-  proxies:
-  - 白名单模式
-  - 黑名单模式
 - name: 选择代理
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
   type: select
   proxies:
+  - 手动选择
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
   - 其他节点
-  - 手动选择
   - DIRECT
 - name: 手动选择
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
   include-all: true
   type: select
-- name: 通用代理
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
 - name: GitHub
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -280,7 +261,6 @@ proxy-groups:
 - name: GitLab
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -294,7 +274,6 @@ proxy-groups:
 - name: Docker
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -322,7 +301,6 @@ proxy-groups:
 - name: PyPI
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -336,7 +314,6 @@ proxy-groups:
 - name: npm
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -350,7 +327,6 @@ proxy-groups:
 - name: Homebrew
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -364,7 +340,6 @@ proxy-groups:
 - name: Cloudflare 控制台
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -378,7 +353,6 @@ proxy-groups:
 - name: Tailscale
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -392,7 +366,6 @@ proxy-groups:
 - name: Discord
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -406,7 +379,6 @@ proxy-groups:
 - name: X Twitter
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -420,7 +392,6 @@ proxy-groups:
 - name: Reddit
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -434,7 +405,6 @@ proxy-groups:
 - name: Facebook
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -448,7 +418,6 @@ proxy-groups:
 - name: Instagram
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -462,7 +431,6 @@ proxy-groups:
 - name: WhatsApp
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -476,7 +444,6 @@ proxy-groups:
 - name: Messenger
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -490,7 +457,6 @@ proxy-groups:
 - name: LINE
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -504,7 +470,6 @@ proxy-groups:
 - name: Signal
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -518,7 +483,6 @@ proxy-groups:
 - name: Slack
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -532,7 +496,6 @@ proxy-groups:
 - name: Zoom
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -546,7 +509,6 @@ proxy-groups:
 - name: Notion
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -560,7 +522,6 @@ proxy-groups:
 - name: Dropbox
   type: select
   proxies:
-  - 通用代理
   - 手动选择
   - 选择代理
   - 香港节点
@@ -1734,16 +1695,6 @@ proxy-groups:
   - 其他节点
   - 手动选择
   - 直接连接
-- name: 黑名单模式
-  type: select
-  hidden: true
-  proxies:
-  - DIRECT
-- name: 白名单模式
-  type: select
-  hidden: true
-  proxies:
-  - 通用代理
 rule-providers:
   AI:
     type: http
@@ -2254,8 +2205,8 @@ rules:
 - RULE-SET,Playhorny,Game
 - RULE-SET,Nikke,Game
 - RULE-SET,LS_Direct,直接连接
-- RULE-SET,PR_gfw,通用代理
-- RULE-SET,PR_tld-not-cn,通用代理
-- RULE-SET,LS_Proxy,分流模式
+- RULE-SET,PR_gfw,手动选择
+- RULE-SET,PR_tld-not-cn,手动选择
+- RULE-SET,LS_Proxy,手动选择
 - GEOIP,CN,直接连接
-- MATCH,分流模式
+- MATCH,选择代理

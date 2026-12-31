@@ -130,10 +130,10 @@ def validate(root):
         if client == "Mihomo":
             source = (root / "scripts/verge/routing.js").read_text(encoding="utf-8")
             extra = re.findall(r'^    add\("([^"]+)",', source, re.M)
-            require(len(extra) == 89, "Mihomo: unexpected service count")
-            require(names[0] == "分流模式" and names[-2:] == ["黑名单模式", "白名单模式"],
-                    "Mihomo: missing mode selectors")
-            compare(client, sorted(names), sorted(groups[client] + extra + names[-2:] + ["分流模式"]), "all groups")
+            require(len(extra) == 88, "Mihomo: unexpected service count")
+            require(names[0] == "选择代理" and doc["proxy-groups"][0]["proxies"][0] == "手动选择",
+                    "Mihomo: unexpected default exit")
+            compare(client, sorted(names), sorted(groups[client] + extra), "all groups")
             names = [n for n in names if n in groups[client]]
             expected.remove(("YouTubeMusic", "YouTube"))
             expected.insert(0, ("YouTubeMusic", "YouTube Music"))
@@ -142,8 +142,7 @@ def validate(root):
             expected.insert(expected.index(("Google", "Google")), fcm)
             require(expected.pop() == ("LS_Proxy", "选择代理"), "Unexpected proxy binding")
             provider_ids.extend(["PR_gfw", "PR_tld-not-cn"])
-            expected.extend([("PR_gfw", "通用代理"), ("PR_tld-not-cn", "通用代理"), ("LS_Proxy", "分流模式")])
-            fallback = "MATCH,分流模式"
+            expected.extend([("PR_gfw", "手动选择"), ("PR_tld-not-cn", "手动选择"), ("LS_Proxy", "手动选择")])
         compare(client, names, groups[client], "policy group order")
         rule_lines = [r for r in doc["rules"] if isinstance(r, str) and r.startswith("RULE-SET,")]
         parsed = [r.split(",", 2)[1:] for r in rule_lines]
