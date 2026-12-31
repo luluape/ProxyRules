@@ -128,24 +128,58 @@ def validate(root):
         provider_ids = list(ids)
         fallback = "MATCH,选择代理"
         if client == "Mihomo":
-            source = (root / "scripts/verge/routing.js").read_text(encoding="utf-8")
-            extra = re.findall(r'^    add\("([^"]+)",', source, re.M)
-            require(len(extra) == 88, "Mihomo: unexpected service count")
-            require(names[0] == "选择代理" and doc["proxy-groups"][0]["proxies"][0] == "手动选择",
-                    "Mihomo: unexpected default exit")
-            compare(client, sorted(names), sorted(groups[client] + extra), "all groups")
-            names = [n for n in names if n in groups[client]]
-            expected.remove(("YouTubeMusic", "YouTube"))
-            expected.insert(0, ("YouTubeMusic", "YouTube Music"))
-            fcm = ("GoogleFCM", "Google FCM")
-            expected.remove(fcm)
-            expected.insert(expected.index(("Google", "Google")), fcm)
-            require(expected.pop() == ("LS_Proxy", "选择代理"), "Unexpected proxy binding")
-            provider_ids.extend(["PR_gfw", "PR_tld-not-cn"])
-            expected.extend([("PR_gfw", "手动选择"), ("PR_tld-not-cn", "手动选择"), ("LS_Proxy", "手动选择")])
-        compare(client, names, groups[client], "policy group order")
+            # Standard Mihomo aggregates the shared providers by use case.
+            expected = [
+                ("LocalNetwork", "局域网络"),
+                ("LocalNetworkIP", "局域网络"),
+                ("LS_LanCIDR", "局域网络"),
+                ("Threat", "恶意网站"),
+                ("SogouPrivacy", "隐私保护"),
+                ("ADBlock", "广告拦截"),
+                ("GoogleFCM", "消息推送"),
+                ("YouTubeMusic", "视频平台"),
+                ("YouTube", "视频平台"),
+                ("AI", "AI 服务"),
+                ("Telegram", "即时通信"),
+                ("LS_TelegramIP", "即时通信"),
+                ("Netflix", "国际流媒体"),
+                ("TikTok", "短视频"),
+                ("Spotify", "音乐服务"),
+                ("Steam", "游戏平台"),
+                ("Game", "游戏平台"),
+                ("E-Hentai", "成人媒体"),
+                ("PornSite", "成人媒体"),
+                ("BiliBili", "国内媒体"),
+                ("Speedtest", "网络测速"),
+                ("GlobalScholar", "学术科研"),
+                ("Stream_TW", "港台媒体"),
+                ("Stream_JP", "日本媒体"),
+                ("Stream_US", "国际流媒体"),
+                ("Stream_Global", "国际流媒体"),
+                ("Apple", "Apple 服务"),
+                ("Microsoft", "Microsoft 服务"),
+                ("Google", "Google 服务"),
+                ("Furrybar", "成人媒体"),
+                ("Playhorny", "游戏平台"),
+                ("Nikke", "游戏平台"),
+                ("LS_Direct", "直接连接"),
+                ("PR_gfw", "手动选择"),
+                ("PR_tld-not-cn", "手动选择"),
+                ("LS_Proxy", "手动选择"),
+            ]
+            services = ["AI 服务","AI 模型","开发平台","容器镜像","软件仓库","云计算","网络基础设施","Google 服务","Apple 服务","Microsoft 服务","办公协作","学术科研","即时通信","社交媒体","社区论坛","邮件服务","消息推送","视频平台","国际流媒体","港台媒体","日本媒体","国内媒体","音乐服务","直播平台","短视频","游戏平台","成人媒体","国际网盘","国内网盘","下载服务","BT/PT 下载","远程访问","网络测速","DNS 服务","身份认证","系统服务","新闻资讯","海外购物","金融支付","数字资产","在线教育","地图出行","广告拦截","隐私保护","恶意网站","追踪统计","局域网络"]
+            expected_groups = ["选择代理", "手动选择", "直接连接", "自动选择", "故障转移"] + services + [
+                "香港节点", "台湾节点", "新加坡节点", "日本节点", "美国节点", "韩国节点", "英国节点", "德国节点", "其他节点"]
+            require(doc["proxy-groups"][0]["proxies"][0] == "手动选择", "Mihomo: unexpected default exit")
+            provider_ids.extend(["BiliBili", "Speedtest", "GlobalScholar", "Threat", "PR_gfw", "PR_tld-not-cn"])
+            compare(client, sorted(k for k, _ in expected), sorted(provider_ids), "provider coverage")
+            targets = {r.split(",")[2] for r in doc["rules"] if r.count(",") >= 2}
+            require(set(services) <= targets, "Mihomo: unbound service")
+        else:
+            expected_groups = groups[client]
+        compare(client, names, expected_groups, "policy group order")
         rule_lines = [r for r in doc["rules"] if isinstance(r, str) and r.startswith("RULE-SET,")]
-        parsed = [r.split(",", 2)[1:] for r in rule_lines]
+        parsed = [r.split(",")[1:3] for r in rule_lines]
         compare(client, [(r, p) for r, p in parsed],
                 expected, "rule binding order")
         providers = doc.get("rule-providers")

@@ -35,7 +35,7 @@
 
 ## 快速开始
 
-标准 Mihomo 配置与转换脚本内置[出口选择及 88 个服务组](scripts/verge/README.md)。选择代理默认跟随手动选择，选 DIRECT 可让未匹配流量直连。原订阅地址不变。
+标准 Mihomo 配置与转换脚本内置[47 个业务及过滤组、5 个基础组和最多 9 个地区组](scripts/verge/README.md)。选择代理默认跟随手动选择，选 DIRECT 可让未匹配流量直连。原订阅地址不变。
 
 ### Egern (Beta)
 
@@ -182,7 +182,7 @@ wget -O /path/to/config/mihomo_config.yaml https://raw.githubusercontent.com/lul
 
 ## 分流策略
 
-本仓库包含以下分流策略组：
+标准 Mihomo 采用[业务分类面板](scripts/verge/README.md)。以下为其他客户端共用的基础分组，具体以生成配置为准。
 
 ### 规则列表
 

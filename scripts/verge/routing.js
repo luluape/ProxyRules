@@ -1,160 +1,170 @@
-// Clash Verge Rev • ProxyRules Mihomo • run after subscription conversion.
-// Switch via the first selector. Both rule sets stay loaded.
+// Standard ProxyRules Mihomo profile. Keep generated and live selectors identical.
 function main(config) {
-    const groups = config["proxy-groups"] || [];
-    const names = groups.map(g => g.name);
-    if (names[0] === "选择代理" && config.rules && config.rules.includes("RULE-SET,LS_Proxy,手动选择")) return config;
-    const providers = Object.assign({}, config["rule-providers"]);
-    const original = config.rules || [];
-    const required = ["选择代理", "手动选择", "AI", "Google", "YouTube", "Microsoft", "Apple", "Global Media", "Game", "Steam", "直接连接"];
-    if (!required.every(n => names.includes(n)) || !providers.LS_Proxy || !providers.LS_Direct ||
-        !original.includes("RULE-SET,LS_Proxy,选择代理") || original[original.length-1] !== "MATCH,选择代理") {
-        throw Error("Expected an unmodified ProxyRules Mihomo profile. Run this script once after conversion.");
-    }
-    const extra = [];
-    const children = new Map();
-    const rules = [];
-    const choices = groups.find(g => g.name === "选择代理").proxies || [];
-    function add(name, parent, domains) {
-        if (names.includes(name) || (config.proxies || []).some(p => p.name === name)) throw Error("Duplicate group " + name);
-        names.push(name);
-        if (!names.slice(0,-1).includes(parent)) throw Error("Missing parent " + parent);
-        const base = groups.concat(extra).find(g => g.name === parent);
-        const options = [parent, "手动选择", "选择代理"].concat(choices, ["DIRECT"]);
-        const group = {name, type:"select", proxies:options.filter((n,i) => options.indexOf(n) === i)};
-        if (base && base.icon) group.icon = base.icon;
-        extra.push(group);
-        if (!children.has(parent)) children.set(parent, []);
-        children.get(parent).push(group);
-        if (domains) domains.split(" ").forEach(d => rules.push("DOMAIN-SUFFIX," + d + "," + name));
-    }
-    add("OpenAI", "AI", "chatgpt.com openai.com oaistatic.com oaiusercontent.com");
-    add("OpenAI API", "OpenAI", "api.openai.com platform.openai.com");
-    add("Claude", "AI", "claude.ai claude.com anthropic.com claudeusercontent.com");
-    add("Claude API", "Claude", "api.anthropic.com console.anthropic.com platform.claude.com");
-    add("Gemini", "AI", "gemini.google.com aistudio.google.com generativelanguage.googleapis.com");
-    add("NotebookLM", "AI", "notebooklm.google.com notebooklm.google");
-    add("Grok", "AI", "grok.com x.ai");
-    add("Perplexity", "AI", "perplexity.ai pplx.ai");
-    add("Microsoft Copilot", "AI", "copilot.microsoft.com copilot.cloud.microsoft");
-    add("Cursor", "AI", "cursor.com cursor.sh cursorapi.com");
-    add("Hugging Face", "AI", "huggingface.co hf.co huggingface.com");
-    add("Ollama", "AI", "ollama.com ollama.ai");
-    add("GitHub", "手动选择", "github.com github.io githubusercontent.com githubassets.com");
-    add("GitHub Copilot", "GitHub", "githubcopilot.com copilot-proxy.githubusercontent.com");
-    add("GitHub 下载", "GitHub", "objects.githubusercontent.com release-assets.githubusercontent.com codeload.github.com github-releases.githubusercontent.com");
-    add("GitHub Raw", "GitHub", "raw.githubusercontent.com");
-    add("GitLab", "手动选择", "gitlab.com gitlab.io gitlab-static.net");
-    add("Docker", "手动选择", "docker.com docker.io dockerhub.com");
-    add("Docker 镜像", "Docker", "registry-1.docker.io auth.docker.io production.cloudflare.docker.com");
-    add("GHCR", "GitHub", "ghcr.io pkg-containers.githubusercontent.com");
-    add("PyPI", "手动选择", "pypi.org pythonhosted.org");
-    add("npm", "手动选择", "npmjs.org npmjs.com yarnpkg.com");
-    add("Homebrew", "手动选择", "brew.sh");
-    add("Cloudflare 控制台", "手动选择", "dash.cloudflare.com api.cloudflare.com developers.cloudflare.com");
-    add("Tailscale", "手动选择", "tailscale.com");
-    add("Discord", "手动选择", "discord.com discord.gg discordapp.com discordapp.net discord.media");
-    add("X Twitter", "手动选择", "x.com twitter.com twimg.com t.co");
-    add("Reddit", "手动选择", "reddit.com redd.it redditmedia.com redditstatic.com");
-    add("Facebook", "手动选择", "facebook.com fbcdn.net fb.com");
-    add("Instagram", "手动选择", "instagram.com cdninstagram.com");
-    add("WhatsApp", "手动选择", "whatsapp.com whatsapp.net wa.me");
-    add("Messenger", "手动选择", "messenger.com m.me");
-    add("LINE", "手动选择", "line.me line-apps.com line-scdn.net");
-    add("Signal", "手动选择", "signal.org signal.art");
-    add("Slack", "手动选择", "slack.com slack-edge.com slack-msgs.com");
-    add("Zoom", "手动选择", "zoom.us zoom.com zoomcdn.net");
-    add("Notion", "手动选择", "notion.so notion.site notion.com notion-static.com");
-    add("Dropbox", "手动选择", "dropbox.com dropboxapi.com dropboxusercontent.com");
-    add("Google 搜索", "Google", "www.google.com encrypted.google.com search.google.com");
-    add("Google Drive", "Google", "drive.google.com docs.google.com drive.usercontent.google.com googledrive.com");
-    add("Gmail", "Google", "mail.google.com gmail.com googlemail.com gmail.googleapis.com");
-    add("Google Play", "Google", "play.google.com play.googleapis.com play-lh.googleusercontent.com");
-    add("Google Maps", "Google", "maps.google.com maps.googleapis.com maps.gstatic.com");
-    add("Google Photos", "Google", "photos.google.com photoslibrary.googleapis.com");
-    add("Google 翻译", "Google", "translate.google.com translate.googleapis.com");
-    add("Google 登录", "Google", "accounts.google.com oauth2.googleapis.com");
-    add("Google Cloud", "Google", "cloud.google.com cloudresourcemanager.googleapis.com");
-    add("OneDrive", "Microsoft", "onedrive.com onedrive.live.com 1drv.com 1drv.ms");
-    add("Bing", "Microsoft", "bing.com bing.net");
-    add("Microsoft 365", "Microsoft", "office.com office.net office365.com microsoft365.com sharepoint.com");
-    add("Outlook", "Microsoft", "outlook.com outlook.live.com outlook.office.com outlook.office365.com hotmail.com");
-    add("Teams", "Microsoft", "teams.microsoft.com teams.live.com teams.cloud.microsoft");
-    add("Azure", "Microsoft", "portal.azure.com management.azure.com azure.microsoft.com");
-    add("Windows 更新", "Microsoft", "windowsupdate.com update.microsoft.com delivery.mp.microsoft.com");
-    add("iCloud", "Apple", "icloud.com icloud.com.cn icloud-content.com");
-    add("Apple 账户", "Apple", "account.apple.com appleid.apple.com idmsa.apple.com gsa.apple.com");
-    add("Apple 更新", "Apple", "swscan.apple.com swdist.apple.com swdownload.apple.com swcdn.apple.com mesu.apple.com swquery.apple.com updates.cdn-apple.com");
-    add("App Store", "Apple", "apps.apple.com appstore.com itunes.apple.com");
-    add("Apple Music", "Apple", "music.apple.com applemusic.com audio-ssl.itunes.apple.com aod.itunes.apple.com");
-    add("Apple TV", "Apple", "tv.apple.com tv.applemusic.com hls.itunes.apple.com play-edge.itunes.apple.com");
-    add("Apple 开发者", "Apple", "developer.apple.com appstoreconnect.apple.com");
-    add("YouTube Music", "YouTube", "music.youtube.com");
-    add("YouTube 视频流", "YouTube", "googlevideo.com");
-    add("YouTube 图片", "YouTube", "ytimg.com");
-    add("Disney+", "Global Media", "disneyplus.com disney-plus.net dssott.com bamgrid.com");
-    add("Prime Video", "Global Media", "primevideo.com amazonvideo.com aiv-cdn.net aiv-delivery.net");
-    add("HBO Max", "Global Media", "hbomax.com max.com hbo.com hbomaxcdn.com");
-    add("Hulu", "Global Media", "hulu.com huluim.com hulu.jp");
-    add("Twitch", "Global Media", "twitch.tv twitchcdn.net ttvnw.net jtvnw.net");
-    add("BBC iPlayer", "Global Media", "iplayer.bbc.co.uk bbciplayer.com");
-    add("SoundCloud", "Global Media", "soundcloud.com sndcdn.com");
-    add("TIDAL", "Global Media", "tidal.com tidalhifi.com");
-    add("Xbox", "Game", "xbox.com xboxlive.com xboxservices.com");
-    add("PlayStation", "Game", "playstation.com playstation.net playstationnetwork.com");
-    add("Nintendo", "Game", "nintendo.com nintendo.net nintendo.co.jp");
-    add("Epic", "Game", "epicgames.com epicgames.dev unrealengine.com");
-    add("Battle.net", "Game", "battle.net blizzard.com blzstatic.com");
-    add("EA", "Game", "ea.com origin.com");
-    add("Ubisoft", "Game", "ubisoft.com ubi.com");
-    add("Steam 商店", "Steam", "store.steampowered.com");
-    add("Steam 社区", "Steam", "steamcommunity.com");
-    add("Steam 下载", "Steam", "steamcontent.com steampipe.akamaized.net");
-    add("Steam 国内下载", "直接连接", "steamchina.com dl.steam.clngaa.com dl.steam.ksyna.com st.dl.bscstorage.net");
-    add("哔哩哔哩", "直接连接", "bilibili.com bilivideo.com hdslb.com b23.tv");
-    add("115 网盘", "直接连接", "115.com 115cdn.com 115cdn.net");
-    add("阿里云盘", "直接连接", "aliyundrive.com alipan.com");
-    add("百度网盘", "直接连接", "pan.baidu.com pcs.baidu.com");
-    add("网易云音乐", "直接连接", "music.163.com music.126.net");
-    // Match child domains before their parent service, regardless of panel order.
-    rules.sort((a,b) => b.split(",")[1].length - a.split(",")[1].length);
-    rules.push("RULE-SET,YouTubeMusic,YouTube Music");
-    for (const d of ["youtube.com","youtu.be","youtube-nocookie.com","youtubei.googleapis.com","youtube.googleapis.com"])
-        rules.push("DOMAIN-SUFFIX," + d + ",YouTube");
+    const input = config.rules || [];
+    if (input.includes("RULE-SET,Threat,恶意网站") && input.includes("RULE-SET,LS_Proxy,手动选择")) return config;
+    const start = input.indexOf("RULE-SET,AI,AI");
+    if (start < 0 || input[input.length-1] !== "MATCH,选择代理" ||
+        !input.includes("RULE-SET,LS_Proxy,选择代理")) throw Error("Expected a fresh ProxyRules base profile");
 
-    // Keep custom rules in order. Specific services must precede broad vendor sets.
-    const before = {
-        "RULE-SET,AI,AI": rules,
-        "RULE-SET,Google,Google": ["RULE-SET,GoogleFCM,Google FCM"]
-    };
-    const skip = ["RULE-SET,GoogleFCM,Google FCM","RULE-SET,LS_Proxy,选择代理","MATCH,选择代理","GEOIP,CN,直接连接"];
-    if (!Object.keys(before).every(r => original.includes(r)) || !original.includes(skip[0]) || !providers.YouTubeMusic) throw Error("Unsupported rule layout");
-    const out = [];
-    for (const r of original) {
-        if (skip.includes(r) || r === "RULE-SET,YouTubeMusic,YouTube") continue;
-        if (before[r]) out.push(...before[r]);
-        out.push(r);
+    const manual = "手动选择", direct = "直接连接", fallback = "选择代理";
+    const icon = id => "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/" + id + ".png";
+    const select = (name,id,proxies) => ({name,icon:icon(id),type:"select",proxies});
+    const probe = {url:"https://cp.cloudflare.com/generate_204",interval:300,lazy:true};
+    const all = {"include-all":true};
+    const excluded = typeof NODE_EXCLUDE_PATTERN === "string" ? NODE_EXCLUDE_PATTERN :
+        "(?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地";
+    const eligible = Object.assign({},all,{"exclude-filter":excluded});
+    const test = (name,id) => Object.assign({name,icon:icon(id),type:"url-test",tolerance:30},probe,eligible);
+    const regions = [
+        ["香港","1f1ed-1f1f0","香港|Hong ?Kong|🇭🇰","HK"],
+        ["台湾","1f1f9-1f1fc","台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼","TW"],
+        ["新加坡","1f1f8-1f1ec","新加坡|狮城|Singapore|🇸🇬","SG"],
+        ["日本","1f1ef-1f1f5","日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵","JP"],
+        ["美国","1f1fa-1f1f8","美国|美國|洛杉矶|United States|America|🇺🇸","US|USA"],
+        ["韩国","1f1f0-1f1f7","韩国|韓國|首尔|Korea|Seoul|🇰🇷","KR"],
+        ["英国","1f1ec-1f1e7","英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧","UK|GB"],
+        ["德国","1f1e9-1f1ea","德国|德國|法兰克福|Germany|Frankfurt|🇩🇪","DE"]
+    ].map(([name,id,pattern,code]) => [name+"节点",id,pattern+"|(^|[^a-z])("+code+")([^a-z]|$)"]);
+    const unknown = !config.proxies || !config.proxies.length || Object.keys(config["proxy-providers"] || {}).length > 0;
+    const threshold = typeof countryThreshold === "number" ? Math.max(1,countryThreshold) : 1;
+    const skip = new RegExp(excluded.replace(/^\(\?i\)/,""),"i");
+    const nodes = (config.proxies || []).map(p=>p.name).filter(n=>n && !skip.test(n));
+    const available = regions.filter(r=>unknown || nodes.filter(n=>new RegExp(r[2],"i").test(n)).length>=threshold);
+    const areas = available.map(([name,id,pattern]) => Object.assign(test(name,id),{filter:"(?i)"+pattern}));
+    const matched = available.map(r=>r[2]).join("|");
+    if (unknown || nodes.some(n=>!matched || !new RegExp(matched,"i").test(n))) {
+        areas.push({name:"其他节点",icon:icon("1f30f"),type:"select","include-all":true,
+            "exclude-filter":excluded+(matched?"|"+matched:"")});
     }
-    for (const file of ["gfw", "tld-not-cn"]) {
-        const key = "PR_" + file;
-        providers[key] = {type:"http", behavior:"domain", format:"yaml", interval:86400,
-            url:"https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/" + file + ".txt",
-            path:"./ruleset/" + key + ".yaml"};
-        out.push("RULE-SET," + key + ",手动选择");
+    const automatic = unknown || nodes.length ? [
+        test("自动选择","267b"),
+        Object.assign({name:"故障转移",icon:icon("1f504"),type:"fallback"},probe,eligible)
+    ] : [];
+    const exits = [manual].concat(automatic.map(g=>g.name),areas.map(g=>g.name),"DIRECT");
+    const panel = [select(fallback,"1f680",exits),
+        {name:manual,icon:icon("1f446"),type:"select","include-all":true},
+        select(direct,"1f3af",["DIRECT",fallback,manual])].concat(automatic);
+    const services = [
+        ["AI 服务","1f916","M","chatgpt.com openai.com oaistatic.com oaiusercontent.com claude.ai claude.com claudeusercontent.com anthropic.com gemini.google.com aistudio.google.com generativelanguage.googleapis.com notebooklm.google.com notebooklm.google grok.com x.ai perplexity.ai pplx.ai copilot.microsoft.com copilot.cloud.microsoft githubcopilot.com copilot-proxy.githubusercontent.com cursor.com cursor.sh cursorapi.com"],
+        ["AI 模型","1f9e0","M","huggingface.co hf.co huggingface.com ollama.com ollama.ai civitai.com civitai.green modelscope.ai"],
+        ["开发平台","1f419","M","github.com github.io githubusercontent.com githubassets.com gitlab.com gitlab.io gitlab-static.net bitbucket.org stackoverflow.com stackexchange.com"],
+        ["容器镜像","1f433","M","docker.io docker.com dockerhub.com ghcr.io pkg-containers.githubusercontent.com quay.io registry.k8s.io k8s.gcr.io gcr.io public.ecr.aws mcr.microsoft.com"],
+        ["软件仓库","1f4e6","M","brew.sh npmjs.org npmjs.com yarnpkg.com pypi.org pythonhosted.org anaconda.org anaconda.com conda.io maven.org nuget.org crates.io rubygems.org proxy.golang.org"],
+        ["云计算","2601","M","aws.amazon.com console.aws.amazon.com portal.azure.com management.azure.com azure.microsoft.com cloud.google.com digitalocean.com"],
+        ["网络基础设施","1f310","M","dash.cloudflare.com api.cloudflare.com developers.cloudflare.com manage.fastly.com control.akamai.com"],
+        ["Google 服务","1f50d","M","google.com gmail.com googlemail.com googledrive.com"],
+        ["Apple 服务","1f34e","D","apple.com icloud.com icloud.com.cn icloud-content.com cdn-apple.com applemusic.com appstore.com"],
+        ["Microsoft 服务","1fa9f","D","microsoft.com bing.com bing.net onedrive.com onedrive.live.com 1drv.com 1drv.ms windowsupdate.com office.com office.net office365.com microsoft365.com sharepoint.com outlook.com outlook.live.com hotmail.com"],
+        ["办公协作","1f4bc","M","slack.com slack-edge.com slack-msgs.com notion.so notion.site notion.com notion-static.com zoom.us zoom.com zoomcdn.net trello.com figma.com teams.microsoft.com teams.live.com teams.cloud.microsoft"],
+        ["学术科研","1f4da","M","arxiv.org nature.com science.org ieee.org researchgate.net scholar.google.com pubmed.ncbi.nlm.nih.gov doi.org"],
+        ["即时通信","1f4f2","M","telegram.org t.me whatsapp.com whatsapp.net wa.me signal.org signal.art line.me line-apps.com line-scdn.net messenger.com m.me"],
+        ["社交媒体","1f4ac","M","x.com twitter.com twimg.com t.co facebook.com fbcdn.net fb.com instagram.com cdninstagram.com threads.net threads.com"],
+        ["社区论坛","1f5e3","M","reddit.com redd.it redditmedia.com redditstatic.com discord.com discord.gg discordapp.com discordapp.net discord.media quora.com v2ex.com linux.do"],
+        ["邮件服务","1f4e7","M","proton.me protonmail.com protonmail.ch fastmail.com mail.yahoo.com"],
+        ["消息推送","1f514","D","push.apple.com push-apple.com mtalk.google.com fcm.googleapis.com fcmregistrations.googleapis.com"],
+        ["视频平台","1f4f9","M","youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com youtube.googleapis.com vimeo.com vimeocdn.com dailymotion.com dmcdn.net"],
+        ["国际流媒体","1f3ac","M","netflix.com nflxvideo.net disneyplus.com disney-plus.net dssott.com bamgrid.com primevideo.com amazonvideo.com aiv-cdn.net aiv-delivery.net hbomax.com max.com hbo.com hbomaxcdn.com hulu.com huluim.com iplayer.bbc.co.uk bbciplayer.com"],
+        ["港台媒体","1f4fa","M","gamer.com.tw mytvsuper.com viu.tv kktv.me"],
+        ["日本媒体","1f38c","M","abema.tv tver.jp dmm.com nicovideo.jp hulu.jp"],
+        ["国内媒体","1f3ee","D","bilibili.com bilivideo.com hdslb.com b23.tv v.qq.com iqiyi.com qiyi.com youku.com"],
+        ["音乐服务","1f3b5","M","spotify.com scdn.co tidal.com tidalhifi.com soundcloud.com sndcdn.com deezer.com"],
+        ["直播平台","1f399","M","twitch.tv twitchcdn.net ttvnw.net jtvnw.net kick.com"],
+        ["短视频","1f4f1","M","tiktok.com tiktokcdn.com likee.video kwai.com"],
+        ["游戏平台","1f3ae","M","steampowered.com steamcommunity.com steamcontent.com steamchina.com steampipe.akamaized.net dl.steam.clngaa.com dl.steam.ksyna.com st.dl.bscstorage.net epicgames.com epicgames.dev xbox.com xboxlive.com xboxservices.com playstation.com playstation.net playstationnetwork.com nintendo.com nintendo.net nintendo.co.jp battle.net blizzard.com blzstatic.com ea.com origin.com ubisoft.com ubi.com"],
+        ["成人媒体","1f51e","M","e-hentai.org exhentai.org"],
+        ["国际网盘","1f4be","M","dropbox.com dropboxapi.com dropboxusercontent.com mega.nz mega.io box.com mediafire.com"],
+        ["国内网盘","1f5c2","D","115.com 115cdn.com 115cdn.net aliyundrive.com alipan.com pan.baidu.com pcs.baidu.com pan.quark.cn"],
+        ["下载服务","2b07","M","sourceforge.net fosshub.com download.mozilla.org downloads.sourceforge.net"],
+        ["BT/PT 下载","1f9f2","D","opentrackr.org tracker.openbittorrent.com tracker.torrent.eu.org tracker.opentrackr.org"],
+        ["远程访问","1f3e0","D","tailscale.com tailscale.io zerotier.com rustdesk.com"],
+        ["网络测速","1f4e1","D","speedtest.net speedtestcustom.com speed.cloudflare.com ipinfo.io ip.sb ifconfig.me"],
+        ["DNS 服务","1f30d","D","dns.google cloudflare-dns.com dns.quad9.net dns.alidns.com doh.pub dns.adguard-dns.com"],
+        ["身份认证","1f510","M","auth0.com okta.com okta-emea.com duo.com"],
+        ["系统服务","1f5a5","D","deb.debian.org security.debian.org archive.ubuntu.com security.ubuntu.com mirrors.fedoraproject.org dl-cdn.alpinelinux.org download.proxmox.com enterprise.proxmox.com"],
+        ["新闻资讯","1f4f0","M","bbc.com bbc.co.uk reuters.com cnn.com nytimes.com apnews.com"],
+        ["海外购物","1f6d2","M","amazon.com amazon.co.jp ebay.com aliexpress.com"],
+        ["金融支付","1f4b3","M","paypal.com paypalobjects.com stripe.com stripe.network wise.com"],
+        ["数字资产","1fa99","M","binance.com okx.com coinbase.com"],
+        ["在线教育","1f4d6","M","coursera.org udemy.com edx.org khanacademy.org"],
+        ["地图出行","1f5fa","M","openstreetmap.org uber.com booking.com airbnb.com"],
+        ["广告拦截","1f6d1","R",""],
+        ["隐私保护","1f6e1","R","data.mistat.xiaomi.com telemetry.microsoft.com vortex.data.microsoft.com"],
+        ["恶意网站","1f6ab","R",""],
+        ["追踪统计","1f4ca","R","google-analytics.com analytics.google.com app-measurement.com mixpanel.com api.segment.io hotjar.com"],
+        ["局域网络","1f3e1","D","local lan home.arpa"]
+    ];
+    const suffixes = [];
+    for (const [name,id,policy,domains] of services) {
+        const first = policy==="R"?"REJECT":policy==="D"?direct:manual;
+        const options = [first,fallback].concat(exits,direct,policy==="R"?["REJECT-DROP"]:[]);
+        panel.push(select(name,id,options.filter((v,i)=>options.indexOf(v)===i)));
+        if (domains) for (const d of domains.split(" ")) suffixes.push([d,name]);
     }
-    out.push("RULE-SET,LS_Proxy,手动选择","GEOIP,CN,直接连接","MATCH,选择代理");
-    // Use the manual exit unless the client restores a previous selection.
-    const fallback = groups.find(g => g.name === "选择代理");
-    fallback.proxies = ["手动选择"].concat(choices.filter(n => n !== "手动选择"));
-    // Display child selectors directly after their parent.
-    const panel = [];
-    function append(group) {
-        panel.push(group);
-        for (const child of children.get(group.name) || []) append(child);
+    config["proxy-groups"] = panel.concat(areas);
+    const providers = Object.assign({},config["rule-providers"]);
+    function remote(name,url,behavior,format) {
+        providers[name]={type:"http",url,behavior,format,interval:86400,path:"./ruleset/"+name+"."+format};
     }
-    groups.forEach(append);
-    config["proxy-groups"] = panel;
-    config["rule-providers"] = providers;
-    config.rules = out;
+    for (const name of ["BiliBili","Speedtest","GlobalScholar"])
+        remote(name,"https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/"+name+"/"+name+".yaml","classical","yaml");
+    remote("Threat","https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt","domain","text");
+    for (const file of ["gfw","tld-not-cn"])
+        remote("PR_"+file,"https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/"+file+".txt","domain","yaml");
+    const bindings = [
+        ["LocalNetwork","局域网络"],
+        ["LocalNetworkIP","局域网络"],
+        ["LS_LanCIDR","局域网络"],
+        ["Threat","恶意网站"],
+        ["SogouPrivacy","隐私保护"],
+        ["ADBlock","广告拦截"],
+        ["GoogleFCM","消息推送"],
+        ["YouTubeMusic","视频平台"],
+        ["YouTube","视频平台"],
+        ["AI","AI 服务"],
+        ["Telegram","即时通信"],
+        ["LS_TelegramIP","即时通信"],
+        ["Netflix","国际流媒体"],
+        ["TikTok","短视频"],
+        ["Spotify","音乐服务"],
+        ["Steam","游戏平台"],
+        ["Game","游戏平台"],
+        ["E-Hentai","成人媒体"],
+        ["PornSite","成人媒体"],
+        ["BiliBili","国内媒体"],
+        ["Speedtest","网络测速"],
+        ["GlobalScholar","学术科研"],
+        ["Stream_TW","港台媒体"],
+        ["Stream_JP","日本媒体"],
+        ["Stream_US","国际流媒体"],
+        ["Stream_Global","国际流媒体"],
+        ["Apple","Apple 服务"],
+        ["Microsoft","Microsoft 服务"],
+        ["Google","Google 服务"],
+        ["Furrybar","成人媒体"],
+        ["Playhorny","游戏平台"],
+        ["Nikke","游戏平台"],
+        ["LS_Direct","直接连接"],
+        ["PR_gfw","手动选择"],
+        ["PR_tld-not-cn","手动选择"],
+        ["LS_Proxy","手动选择"]
+    ];
+    const rules = input.slice(0,start);
+    for (const [key,target] of bindings) {
+        if (!providers[key]) throw Error("Missing rule provider "+key);
+        if (key==="SogouPrivacy") {
+            for (const [d,group] of suffixes) if (["追踪统计","隐私保护"].includes(group)) rules.push("DOMAIN-SUFFIX,"+d+","+group);
+        }
+        if (key==="GoogleFCM") {
+            for (const app of ["qbittorrent","qbittorrent-nox","qbittorrent.exe","Transmission","transmission-daemon","deluged"])
+                rules.push("PROCESS-NAME,"+app+",BT/PT 下载");
+            // Specific subdomains (e.g. AWS console) precede vendor-wide matches.
+            suffixes.sort((a,b)=>b[0].length-a[0].length);
+            for (const [d,group] of suffixes) if (!["追踪统计","隐私保护"].includes(group)) rules.push("DOMAIN-SUFFIX,"+d+","+group);
+        }
+        const flag = ["LocalNetworkIP","LS_LanCIDR","LS_TelegramIP"].includes(key)?",no-resolve":"";
+        rules.push("RULE-SET,"+key+","+target+flag);
+    }
+    config.rules = rules.concat("GEOIP,CN,"+direct,"MATCH,"+fallback);
+    config["rule-providers"]=providers;
     return config;
 }
