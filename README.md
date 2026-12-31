@@ -35,6 +35,8 @@
 
 ## 快速开始
 
+标准 Mihomo 配置与转换脚本内置[分流模式及 88 个服务组](scripts/verge/README.md)。默认黑名单，原订阅地址不变。
+
 ### Egern (Beta)
 
 Egern 与其他四个客户端共用策略与规则定义，当前公开模板包含 **29 个策略组、30 条远程规则引用**，有 IPv6 和无 IPv6 两种版本。
@@ -258,6 +260,8 @@ CustomRules:
 ## 开发
 
 生成器源码、`go.mod` 和内部包都位于 `program/`。
+
+生成 Mihomo 或 all 目标还需 Python 3、PyYAML 和 Node.js。Go 命令生成基础配置后调用 scripts/verge/build.py。
 
 本地重新生成配置时，请在 `program/` 目录执行：
 

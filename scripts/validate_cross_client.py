@@ -124,17 +124,37 @@ def validate(root):
                        if client == "Mihomo" else "Config/Stash/Stash_config_full.yaml")
         doc = load_yaml(path)
         names = [g["name"] for g in doc["proxy-groups"]]
+        expected = list(zip(ids, policies))
+        provider_ids = list(ids)
+        fallback = "MATCH,选择代理"
+        if client == "Mihomo":
+            source = (root / "scripts/verge/routing.js").read_text(encoding="utf-8")
+            extra = re.findall(r'^    add\("([^"]+)",', source, re.M)
+            require(len(extra) == 89, "Mihomo: unexpected service count")
+            require(names[0] == "分流模式" and names[-2:] == ["黑名单模式", "白名单模式"],
+                    "Mihomo: missing mode selectors")
+            compare(client, sorted(names), sorted(groups[client] + extra + names[-2:] + ["分流模式"]), "all groups")
+            names = [n for n in names if n in groups[client]]
+            expected.remove(("YouTubeMusic", "YouTube"))
+            expected.insert(0, ("YouTubeMusic", "YouTube Music"))
+            fcm = ("GoogleFCM", "Google FCM")
+            expected.remove(fcm)
+            expected.insert(expected.index(("Google", "Google")), fcm)
+            require(expected.pop() == ("LS_Proxy", "选择代理"), "Unexpected proxy binding")
+            provider_ids.extend(["PR_gfw", "PR_tld-not-cn"])
+            expected.extend([("PR_gfw", "通用代理"), ("PR_tld-not-cn", "通用代理"), ("LS_Proxy", "分流模式")])
+            fallback = "MATCH,分流模式"
         compare(client, names, groups[client], "policy group order")
         rule_lines = [r for r in doc["rules"] if isinstance(r, str) and r.startswith("RULE-SET,")]
         parsed = [r.split(",", 2)[1:] for r in rule_lines]
         compare(client, [(r, p) for r, p in parsed],
-                list(zip(ids, policies)), "rule binding order")
+                expected, "rule binding order")
         providers = doc.get("rule-providers")
         require(isinstance(providers, dict), f"{client}: missing rule-providers")
-        compare(client, list(providers), ids, "provider order")
+        compare(client, list(providers), provider_ids, "provider order")
         for item in rule_lines:
             require(item.split(",", 2)[1] in providers, f"{client}: unknown provider")
-        require(doc["rules"][-2:] == ["GEOIP,CN,直接连接", "MATCH,选择代理"],
+        require(doc["rules"][-2:] == ["GEOIP,CN,直接连接", fallback],
                 f"{client}: fallback rule order changed")
         print(f"PASS {client}: {len(names)} groups, {len(parsed)} bindings")
 

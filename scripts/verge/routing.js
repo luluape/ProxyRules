@@ -3,6 +3,7 @@
 function main(config) {
     const groups = config["proxy-groups"] || [];
     const names = groups.map(g => g.name);
+    if (names[0] === "分流模式" && config.rules && config.rules.includes("MATCH,分流模式")) return config;
     const providers = Object.assign({}, config["rule-providers"]);
     const original = config.rules || [];
     const required = ["选择代理", "手动选择", "AI", "Google", "YouTube", "Microsoft", "Apple", "Global Media", "Game", "Steam", "直接连接"];

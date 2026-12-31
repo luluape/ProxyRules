@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -72,10 +73,21 @@ func main() {
 		exitf("generate: %v", err)
 	}
 
-	fmt.Println("Configuration files generated successfully.")
 	if outputPath == "" {
 		outputPath = filepath.Join(projectRoot, "Config")
 	}
+	for _, target := range targets {
+		if target != domain.TargetAll && target != domain.TargetMihomo {
+			continue
+		}
+		cmd := exec.Command("python3", filepath.Join(projectRoot, "scripts", "verge", "build.py"), filepath.Join(outputPath, "Mihomo"))
+		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+		if err := cmd.Run(); err != nil {
+			exitf("build Mihomo routing: %v", err)
+		}
+		break
+	}
+	fmt.Println("Configuration files generated successfully.")
 	fmt.Printf("Output directory: %s\n", outputPath)
 }
 
