@@ -194,7 +194,7 @@ geox-url:
 
 proxy-groups:
 - name: 选择代理
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f680.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
   type: select
   proxies:
   - 手动选择
@@ -211,18 +211,18 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 手动选择
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f446.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
   type: select
   include-all: true
 - name: 直接连接
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3af.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
   type: select
   proxies:
   - DIRECT
   - 选择代理
   - 手动选择
 - name: 自动选择
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/267b.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -231,7 +231,7 @@ proxy-groups:
   include-all: true
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
 - name: 故障转移
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f504.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Available.png
   type: fallback
   url: https://cp.cloudflare.com/generate_204
   interval: 300
@@ -239,7 +239,7 @@ proxy-groups:
   include-all: true
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
 - name: AI 服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f916.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
   type: select
   proxies:
   - 手动选择
@@ -258,7 +258,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: AI 模型
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9e0.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lab.png
   type: select
   proxies:
   - 手动选择
@@ -277,7 +277,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 开发平台
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f419.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
   type: select
   proxies:
   - 手动选择
@@ -296,7 +296,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 容器镜像
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f433.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Stack.png
   type: select
   proxies:
   - 手动选择
@@ -315,7 +315,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 软件仓库
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e6.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Puzzle.png
   type: select
   proxies:
   - 手动选择
@@ -334,7 +334,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 云计算
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2601.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Azure.png
   type: select
   proxies:
   - 手动选择
@@ -353,7 +353,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 网络基础设施
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f310.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cloudflare.png
   type: select
   proxies:
   - 手动选择
@@ -372,7 +372,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: Google 服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f50d.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
   type: select
   proxies:
   - 手动选择
@@ -391,7 +391,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: Apple 服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f34e.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
   type: select
   proxies:
   - 直接连接
@@ -410,7 +410,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: Microsoft 服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1fa9f.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
   type: select
   proxies:
   - 直接连接
@@ -429,7 +429,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 办公协作
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4bc.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Notion.png
   type: select
   proxies:
   - 手动选择
@@ -448,7 +448,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 学术科研
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4da.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Scholar.png
   type: select
   proxies:
   - 手动选择
@@ -467,7 +467,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 即时通信
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f2.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
   type: select
   proxies:
   - 手动选择
@@ -486,7 +486,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 社交媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ac.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
   type: select
   proxies:
   - 手动选择
@@ -505,7 +505,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 社区论坛
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5e3.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
   type: select
   proxies:
   - 手动选择
@@ -524,7 +524,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 邮件服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e7.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Mail.png
   type: select
   proxies:
   - 手动选择
@@ -543,7 +543,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 消息推送
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f514.png
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Firebase.png
   type: select
   proxies:
   - 直接连接
@@ -562,7 +562,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 视频平台
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f9.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
   type: select
   proxies:
   - 手动选择
@@ -581,7 +581,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 国际流媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ac.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
   type: select
   proxies:
   - 手动选择
@@ -600,7 +600,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 港台媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4fa.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/HKMTMedia.png
   type: select
   proxies:
   - 手动选择
@@ -619,7 +619,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 日本媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f38c.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AbemaTV.png
   type: select
   proxies:
   - 手动选择
@@ -638,7 +638,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 国内媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ee.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
   type: select
   proxies:
   - 直接连接
@@ -657,7 +657,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 音乐服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3b5.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
   type: select
   proxies:
   - 手动选择
@@ -676,7 +676,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 直播平台
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f399.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitch.png
   type: select
   proxies:
   - 手动选择
@@ -695,7 +695,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 短视频
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f1.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
   type: select
   proxies:
   - 手动选择
@@ -714,7 +714,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 游戏平台
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ae.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
   type: select
   proxies:
   - 手动选择
@@ -733,7 +733,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 成人媒体
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f51e.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Pornhub.png
   type: select
   proxies:
   - 手动选择
@@ -752,7 +752,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 国际网盘
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4be.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Drive.png
   type: select
   proxies:
   - 手动选择
@@ -771,7 +771,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 国内网盘
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5c2.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Alibaba.png
   type: select
   proxies:
   - 直接连接
@@ -790,7 +790,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 下载服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2b07.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Download.png
   type: select
   proxies:
   - 手动选择
@@ -809,7 +809,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: BT/PT 下载
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9f2.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Loop.png
   type: select
   proxies:
   - 直接连接
@@ -828,7 +828,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 远程访问
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3e0.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Find_My.png
   type: select
   proxies:
   - 直接连接
@@ -847,7 +847,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 网络测速
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e1.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Speedtest.png
   type: select
   proxies:
   - 直接连接
@@ -866,7 +866,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: DNS 服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
   type: select
   proxies:
   - 直接连接
@@ -885,7 +885,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 身份认证
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f510.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSL.png
   type: select
   proxies:
   - 手动选择
@@ -904,7 +904,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 系统服务
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5a5.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Windows.png
   type: select
   proxies:
   - 直接连接
@@ -923,7 +923,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 新闻资讯
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f0.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple_News.png
   type: select
   proxies:
   - 手动选择
@@ -942,7 +942,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 海外购物
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6d2.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Amazon.png
   type: select
   proxies:
   - 手动选择
@@ -961,7 +961,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 金融支付
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b3.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
   type: select
   proxies:
   - 手动选择
@@ -980,7 +980,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 数字资产
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1fa99.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
   type: select
   proxies:
   - 手动选择
@@ -999,7 +999,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 在线教育
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Bookpedia.png
   type: select
   proxies:
   - 手动选择
@@ -1018,7 +1018,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 地图出行
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5fa.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/World_Map.png
   type: select
   proxies:
   - 手动选择
@@ -1037,7 +1037,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 广告拦截
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6d1.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png
   type: select
   proxies:
   - REJECT
@@ -1058,7 +1058,7 @@ proxy-groups:
   - 直接连接
   - REJECT-DROP
 - name: 隐私保护
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6e1.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lock.png
   type: select
   proxies:
   - REJECT
@@ -1079,7 +1079,7 @@ proxy-groups:
   - 直接连接
   - REJECT-DROP
 - name: 恶意网站
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6ab.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Blackhole.png
   type: select
   proxies:
   - REJECT
@@ -1100,7 +1100,7 @@ proxy-groups:
   - 直接连接
   - REJECT-DROP
 - name: 追踪统计
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Filter.png
   type: select
   proxies:
   - REJECT
@@ -1121,7 +1121,7 @@ proxy-groups:
   - 直接连接
   - REJECT-DROP
 - name: 局域网络
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3e1.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Domestic.png
   type: select
   proxies:
   - 直接连接
@@ -1140,7 +1140,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 香港节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ed-1f1f0.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1150,7 +1150,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)
 - name: 台湾节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f9-1f1fc.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1160,7 +1160,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)
 - name: 新加坡节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f8-1f1ec.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1170,7 +1170,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)
 - name: 日本节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ef-1f1f5.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1180,7 +1180,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)
 - name: 美国节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1fa-1f1f8.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1190,7 +1190,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)
 - name: 韩国节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f0-1f1f7.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1200,7 +1200,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)
 - name: 英国节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ec-1f1e7.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1210,7 +1210,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)
 - name: 德国节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1e9-1f1ea.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Germany.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1220,7 +1220,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
 - name: 其他节点
-  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30f.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   type: select
   include-all: true
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地|香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)|台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)|新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)|日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)|美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)|韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)|英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)|德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)

@@ -12,7 +12,7 @@
 - PR_gfw、PR_tld-not-cn 和 LS_Proxy 始终使用「手动选择」。前置专项规则优先。LS_Direct 和 GEOIP CN 走「直接连接」。
 - 每个业务组独立选择。只有指定跟随「选择代理」的组才会随兜底切换。需要直连的本地服务请保留「直接连接」为 DIRECT。
 - 自动选择按延迟选节点，故障转移按可用性切换。地区覆盖香港、台湾、新加坡、日本、美国、韩国、英国、德国及其他。测速间隔 300 秒，按需触发。其他地区手动选择。
-- 5 个基础组、47 个业务及过滤组、9 个地区组，完整面板共 61 组。转换脚本按可见节点及 threshold 过滤地区。只有家宽等排除节点时保留手动选择。静态 YAML 或动态代理提供方缺少完整节点清单，会保留地区入口。图标采用 [Twemoji](https://github.com/twitter/twemoji)（Twitter 与贡献者，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
+- 5 个基础组、47 个业务及过滤组、9 个地区组，完整面板共 61 组。转换脚本按可见节点及 threshold 过滤地区。只有家宽等排除节点时保留手动选择。静态 YAML 或动态代理提供方缺少完整节点清单，会保留地区入口。彩色图标沿用 [Koolson/Qure](https://github.com/Koolson/Qure/tree/master/IconSet/Color)，消息推送沿用 [CustomProxyRuleset](https://github.com/luluape/CustomProxyRuleset/blob/main/Icons/Firebase.png) 的 Firebase 图标。
 
 ## 业务组和默认出口
 

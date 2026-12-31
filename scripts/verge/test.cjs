@@ -14,6 +14,10 @@ function render(names, threshold=0) {
     assert.equal(new Set(keys).size,keys.length);
     const visible=groups.filter(g=>!g.hidden);
     assert.equal(new Set(visible.map(g=>g.icon)).size,visible.length);
+    for (const g of visible) {
+        const root = g.name === "消息推送" ? "luluape/CustomProxyRuleset@main/Icons/" : "Koolson/Qure@master/IconSet/Color/";
+        assert(g.icon.startsWith("https://cdn.jsdelivr.net/gh/"+root) && g.icon.endsWith(".png"), g.name);
+    }
     for(const g of groups.filter(g=>g.hidden)) {
         assert.equal(g.proxies.length,1);
         assert(visible.some(v=>v.name===g.proxies[0]));

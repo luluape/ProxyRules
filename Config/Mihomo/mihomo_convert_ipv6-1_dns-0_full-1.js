@@ -189,7 +189,9 @@ function applyVergeRouting(config) {
         !input.includes("RULE-SET,LS_Proxy,选择代理")) throw Error("Expected a fresh ProxyRules base profile");
 
     const manual = "手动选择", direct = "直接连接", fallback = "选择代理";
-    const icon = id => "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/" + id + ".png";
+    const icon = id => id === "Firebase"
+        ? "https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Firebase.png"
+        : "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/" + id + ".png";
     const select = (name,id,proxies) => ({name,icon:icon(id),type:"select",proxies});
     const probe = {url:"https://cp.cloudflare.com/generate_204",interval:300,lazy:true};
     const all = {"include-all":true};
@@ -198,14 +200,14 @@ function applyVergeRouting(config) {
     const eligible = Object.assign({},all,{"exclude-filter":excluded});
     const test = (name,id) => Object.assign({name,icon:icon(id),type:"url-test",tolerance:30},probe,eligible);
     const regions = [
-        ["香港","1f1ed-1f1f0","香港|Hong ?Kong|🇭🇰","HK"],
-        ["台湾","1f1f9-1f1fc","台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼","TW"],
-        ["新加坡","1f1f8-1f1ec","新加坡|狮城|Singapore|🇸🇬","SG"],
-        ["日本","1f1ef-1f1f5","日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵","JP"],
-        ["美国","1f1fa-1f1f8","美国|美國|洛杉矶|United States|America|🇺🇸","US|USA"],
-        ["韩国","1f1f0-1f1f7","韩国|韓國|首尔|Korea|Seoul|🇰🇷","KR"],
-        ["英国","1f1ec-1f1e7","英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧","UK|GB"],
-        ["德国","1f1e9-1f1ea","德国|德國|法兰克福|Germany|Frankfurt|🇩🇪","DE"]
+        ["香港","Hong_Kong","香港|Hong ?Kong|🇭🇰","HK"],
+        ["台湾","Taiwan","台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼","TW"],
+        ["新加坡","Singapore","新加坡|狮城|Singapore|🇸🇬","SG"],
+        ["日本","Japan","日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵","JP"],
+        ["美国","United_States","美国|美國|洛杉矶|United States|America|🇺🇸","US|USA"],
+        ["韩国","Korea","韩国|韓國|首尔|Korea|Seoul|🇰🇷","KR"],
+        ["英国","United_Kingdom","英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧","UK|GB"],
+        ["德国","Germany","德国|德國|法兰克福|Germany|Frankfurt|🇩🇪","DE"]
     ].map(([name,id,pattern,code]) => [name+"节点",id,pattern+"|(^|[^a-z])("+code+")([^a-z]|$)"]);
     const unknown = !config.proxies || !config.proxies.length || Object.keys(config["proxy-providers"] || {}).length > 0;
     const threshold = typeof countryThreshold === "number" ? Math.max(1,countryThreshold) : 1;
@@ -215,65 +217,65 @@ function applyVergeRouting(config) {
     const areas = available.map(([name,id,pattern]) => Object.assign(test(name,id),{filter:"(?i)"+pattern}));
     const matched = available.map(r=>r[2]).join("|");
     if (unknown || nodes.some(n=>!matched || !new RegExp(matched,"i").test(n))) {
-        areas.push({name:"其他节点",icon:icon("1f30f"),type:"select","include-all":true,
+        areas.push({name:"其他节点",icon:icon("Global"),type:"select","include-all":true,
             "exclude-filter":excluded+(matched?"|"+matched:"")});
     }
     const automatic = unknown || nodes.length ? [
-        test("自动选择","267b"),
-        Object.assign({name:"故障转移",icon:icon("1f504"),type:"fallback"},probe,eligible)
+        test("自动选择","Auto"),
+        Object.assign({name:"故障转移",icon:icon("Available"),type:"fallback"},probe,eligible)
     ] : [];
     const exits = [manual].concat(automatic.map(g=>g.name),areas.map(g=>g.name),"DIRECT");
-    const panel = [select(fallback,"1f680",exits),
-        {name:manual,icon:icon("1f446"),type:"select","include-all":true},
-        select(direct,"1f3af",["DIRECT",fallback,manual])].concat(automatic);
+    const panel = [select(fallback,"Proxy",exits),
+        {name:manual,icon:icon("Round_Robin_1"),type:"select","include-all":true},
+        select(direct,"Direct",["DIRECT",fallback,manual])].concat(automatic);
     const services = [
-        ["AI 服务","1f916","M","chatgpt.com openai.com oaistatic.com oaiusercontent.com claude.ai claude.com claudeusercontent.com anthropic.com gemini.google.com aistudio.google.com generativelanguage.googleapis.com notebooklm.google.com notebooklm.google grok.com x.ai perplexity.ai pplx.ai copilot.microsoft.com copilot.cloud.microsoft githubcopilot.com copilot-proxy.githubusercontent.com cursor.com cursor.sh cursorapi.com"],
-        ["AI 模型","1f9e0","M","huggingface.co hf.co huggingface.com ollama.com ollama.ai civitai.com civitai.green modelscope.ai"],
-        ["开发平台","1f419","M","github.com github.io githubusercontent.com githubassets.com gitlab.com gitlab.io gitlab-static.net bitbucket.org stackoverflow.com stackexchange.com"],
-        ["容器镜像","1f433","M","docker.io docker.com dockerhub.com ghcr.io pkg-containers.githubusercontent.com quay.io registry.k8s.io k8s.gcr.io gcr.io public.ecr.aws mcr.microsoft.com"],
-        ["软件仓库","1f4e6","M","brew.sh npmjs.org npmjs.com yarnpkg.com pypi.org pythonhosted.org anaconda.org anaconda.com conda.io maven.org nuget.org crates.io rubygems.org proxy.golang.org"],
-        ["云计算","2601","M","aws.amazon.com console.aws.amazon.com portal.azure.com management.azure.com azure.microsoft.com cloud.google.com digitalocean.com"],
-        ["网络基础设施","1f310","M","dash.cloudflare.com api.cloudflare.com developers.cloudflare.com manage.fastly.com control.akamai.com"],
-        ["Google 服务","1f50d","M","google.com gmail.com googlemail.com googledrive.com"],
-        ["Apple 服务","1f34e","D","apple.com icloud.com icloud.com.cn icloud-content.com cdn-apple.com applemusic.com appstore.com"],
-        ["Microsoft 服务","1fa9f","D","microsoft.com bing.com bing.net onedrive.com onedrive.live.com 1drv.com 1drv.ms windowsupdate.com office.com office.net office365.com microsoft365.com sharepoint.com outlook.com outlook.live.com hotmail.com"],
-        ["办公协作","1f4bc","M","slack.com slack-edge.com slack-msgs.com notion.so notion.site notion.com notion-static.com zoom.us zoom.com zoomcdn.net trello.com figma.com teams.microsoft.com teams.live.com teams.cloud.microsoft"],
-        ["学术科研","1f4da","M","arxiv.org nature.com science.org ieee.org researchgate.net scholar.google.com pubmed.ncbi.nlm.nih.gov doi.org"],
-        ["即时通信","1f4f2","M","telegram.org t.me whatsapp.com whatsapp.net wa.me signal.org signal.art line.me line-apps.com line-scdn.net messenger.com m.me"],
-        ["社交媒体","1f4ac","M","x.com twitter.com twimg.com t.co facebook.com fbcdn.net fb.com instagram.com cdninstagram.com threads.net threads.com"],
-        ["社区论坛","1f5e3","M","reddit.com redd.it redditmedia.com redditstatic.com discord.com discord.gg discordapp.com discordapp.net discord.media quora.com v2ex.com linux.do"],
-        ["邮件服务","1f4e7","M","proton.me protonmail.com protonmail.ch fastmail.com mail.yahoo.com"],
-        ["消息推送","1f514","D","push.apple.com push-apple.com mtalk.google.com fcm.googleapis.com fcmregistrations.googleapis.com"],
-        ["视频平台","1f4f9","M","youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com youtube.googleapis.com vimeo.com vimeocdn.com dailymotion.com dmcdn.net"],
-        ["国际流媒体","1f3ac","M","netflix.com nflxvideo.net disneyplus.com disney-plus.net dssott.com bamgrid.com primevideo.com amazonvideo.com aiv-cdn.net aiv-delivery.net hbomax.com max.com hbo.com hbomaxcdn.com hulu.com huluim.com iplayer.bbc.co.uk bbciplayer.com"],
-        ["港台媒体","1f4fa","M","gamer.com.tw mytvsuper.com viu.tv kktv.me"],
-        ["日本媒体","1f38c","M","abema.tv tver.jp dmm.com nicovideo.jp hulu.jp"],
-        ["国内媒体","1f3ee","D","bilibili.com bilivideo.com hdslb.com b23.tv v.qq.com iqiyi.com qiyi.com youku.com"],
-        ["音乐服务","1f3b5","M","spotify.com scdn.co tidal.com tidalhifi.com soundcloud.com sndcdn.com deezer.com"],
-        ["直播平台","1f399","M","twitch.tv twitchcdn.net ttvnw.net jtvnw.net kick.com"],
-        ["短视频","1f4f1","M","tiktok.com tiktokcdn.com likee.video kwai.com"],
-        ["游戏平台","1f3ae","M","steampowered.com steamcommunity.com steamcontent.com steamchina.com steampipe.akamaized.net dl.steam.clngaa.com dl.steam.ksyna.com st.dl.bscstorage.net epicgames.com epicgames.dev xbox.com xboxlive.com xboxservices.com playstation.com playstation.net playstationnetwork.com nintendo.com nintendo.net nintendo.co.jp battle.net blizzard.com blzstatic.com ea.com origin.com ubisoft.com ubi.com"],
-        ["成人媒体","1f51e","M","e-hentai.org exhentai.org"],
-        ["国际网盘","1f4be","M","dropbox.com dropboxapi.com dropboxusercontent.com mega.nz mega.io box.com mediafire.com"],
-        ["国内网盘","1f5c2","D","115.com 115cdn.com 115cdn.net aliyundrive.com alipan.com pan.baidu.com pcs.baidu.com pan.quark.cn"],
-        ["下载服务","2b07","M","sourceforge.net fosshub.com download.mozilla.org downloads.sourceforge.net"],
-        ["BT/PT 下载","1f9f2","D","opentrackr.org tracker.openbittorrent.com tracker.torrent.eu.org tracker.opentrackr.org"],
-        ["远程访问","1f3e0","D","tailscale.com tailscale.io zerotier.com rustdesk.com"],
-        ["网络测速","1f4e1","D","speedtest.net speedtestcustom.com speed.cloudflare.com ipinfo.io ip.sb ifconfig.me"],
-        ["DNS 服务","1f30d","D","dns.google cloudflare-dns.com dns.quad9.net dns.alidns.com doh.pub dns.adguard-dns.com"],
-        ["身份认证","1f510","M","auth0.com okta.com okta-emea.com duo.com"],
-        ["系统服务","1f5a5","D","deb.debian.org security.debian.org archive.ubuntu.com security.ubuntu.com mirrors.fedoraproject.org dl-cdn.alpinelinux.org download.proxmox.com enterprise.proxmox.com"],
-        ["新闻资讯","1f4f0","M","bbc.com bbc.co.uk reuters.com cnn.com nytimes.com apnews.com"],
-        ["海外购物","1f6d2","M","amazon.com amazon.co.jp ebay.com aliexpress.com"],
-        ["金融支付","1f4b3","M","paypal.com paypalobjects.com stripe.com stripe.network wise.com"],
-        ["数字资产","1fa99","M","binance.com okx.com coinbase.com"],
-        ["在线教育","1f4d6","M","coursera.org udemy.com edx.org khanacademy.org"],
-        ["地图出行","1f5fa","M","openstreetmap.org uber.com booking.com airbnb.com"],
-        ["广告拦截","1f6d1","R",""],
-        ["隐私保护","1f6e1","R","data.mistat.xiaomi.com telemetry.microsoft.com vortex.data.microsoft.com"],
-        ["恶意网站","1f6ab","R",""],
-        ["追踪统计","1f4ca","R","google-analytics.com analytics.google.com app-measurement.com mixpanel.com api.segment.io hotjar.com"],
-        ["局域网络","1f3e1","D","local lan home.arpa"]
+        ["AI 服务","AI","M","chatgpt.com openai.com oaistatic.com oaiusercontent.com claude.ai claude.com claudeusercontent.com anthropic.com gemini.google.com aistudio.google.com generativelanguage.googleapis.com notebooklm.google.com notebooklm.google grok.com x.ai perplexity.ai pplx.ai copilot.microsoft.com copilot.cloud.microsoft githubcopilot.com copilot-proxy.githubusercontent.com cursor.com cursor.sh cursorapi.com"],
+        ["AI 模型","Lab","M","huggingface.co hf.co huggingface.com ollama.com ollama.ai civitai.com civitai.green modelscope.ai"],
+        ["开发平台","GitHub","M","github.com github.io githubusercontent.com githubassets.com gitlab.com gitlab.io gitlab-static.net bitbucket.org stackoverflow.com stackexchange.com"],
+        ["容器镜像","Stack","M","docker.io docker.com dockerhub.com ghcr.io pkg-containers.githubusercontent.com quay.io registry.k8s.io k8s.gcr.io gcr.io public.ecr.aws mcr.microsoft.com"],
+        ["软件仓库","Puzzle","M","brew.sh npmjs.org npmjs.com yarnpkg.com pypi.org pythonhosted.org anaconda.org anaconda.com conda.io maven.org nuget.org crates.io rubygems.org proxy.golang.org"],
+        ["云计算","Azure","M","aws.amazon.com console.aws.amazon.com portal.azure.com management.azure.com azure.microsoft.com cloud.google.com digitalocean.com"],
+        ["网络基础设施","Cloudflare","M","dash.cloudflare.com api.cloudflare.com developers.cloudflare.com manage.fastly.com control.akamai.com"],
+        ["Google 服务","Google_Search","M","google.com gmail.com googlemail.com googledrive.com"],
+        ["Apple 服务","Apple","D","apple.com icloud.com icloud.com.cn icloud-content.com cdn-apple.com applemusic.com appstore.com"],
+        ["Microsoft 服务","Microsoft","D","microsoft.com bing.com bing.net onedrive.com onedrive.live.com 1drv.com 1drv.ms windowsupdate.com office.com office.net office365.com microsoft365.com sharepoint.com outlook.com outlook.live.com hotmail.com"],
+        ["办公协作","Notion","M","slack.com slack-edge.com slack-msgs.com notion.so notion.site notion.com notion-static.com zoom.us zoom.com zoomcdn.net trello.com figma.com teams.microsoft.com teams.live.com teams.cloud.microsoft"],
+        ["学术科研","Scholar","M","arxiv.org nature.com science.org ieee.org researchgate.net scholar.google.com pubmed.ncbi.nlm.nih.gov doi.org"],
+        ["即时通信","Telegram","M","telegram.org t.me whatsapp.com whatsapp.net wa.me signal.org signal.art line.me line-apps.com line-scdn.net messenger.com m.me"],
+        ["社交媒体","Twitter","M","x.com twitter.com twimg.com t.co facebook.com fbcdn.net fb.com instagram.com cdninstagram.com threads.net threads.com"],
+        ["社区论坛","Discord","M","reddit.com redd.it redditmedia.com redditstatic.com discord.com discord.gg discordapp.com discordapp.net discord.media quora.com v2ex.com linux.do"],
+        ["邮件服务","Mail","M","proton.me protonmail.com protonmail.ch fastmail.com mail.yahoo.com"],
+        ["消息推送","Firebase","D","push.apple.com push-apple.com mtalk.google.com fcm.googleapis.com fcmregistrations.googleapis.com"],
+        ["视频平台","YouTube","M","youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com youtube.googleapis.com vimeo.com vimeocdn.com dailymotion.com dmcdn.net"],
+        ["国际流媒体","Netflix","M","netflix.com nflxvideo.net disneyplus.com disney-plus.net dssott.com bamgrid.com primevideo.com amazonvideo.com aiv-cdn.net aiv-delivery.net hbomax.com max.com hbo.com hbomaxcdn.com hulu.com huluim.com iplayer.bbc.co.uk bbciplayer.com"],
+        ["港台媒体","HKMTMedia","M","gamer.com.tw mytvsuper.com viu.tv kktv.me"],
+        ["日本媒体","AbemaTV","M","abema.tv tver.jp dmm.com nicovideo.jp hulu.jp"],
+        ["国内媒体","DomesticMedia","D","bilibili.com bilivideo.com hdslb.com b23.tv v.qq.com iqiyi.com qiyi.com youku.com"],
+        ["音乐服务","Spotify","M","spotify.com scdn.co tidal.com tidalhifi.com soundcloud.com sndcdn.com deezer.com"],
+        ["直播平台","Twitch","M","twitch.tv twitchcdn.net ttvnw.net jtvnw.net kick.com"],
+        ["短视频","TikTok","M","tiktok.com tiktokcdn.com likee.video kwai.com"],
+        ["游戏平台","Game","M","steampowered.com steamcommunity.com steamcontent.com steamchina.com steampipe.akamaized.net dl.steam.clngaa.com dl.steam.ksyna.com st.dl.bscstorage.net epicgames.com epicgames.dev xbox.com xboxlive.com xboxservices.com playstation.com playstation.net playstationnetwork.com nintendo.com nintendo.net nintendo.co.jp battle.net blizzard.com blzstatic.com ea.com origin.com ubisoft.com ubi.com"],
+        ["成人媒体","Pornhub","M","e-hentai.org exhentai.org"],
+        ["国际网盘","Google_Drive","M","dropbox.com dropboxapi.com dropboxusercontent.com mega.nz mega.io box.com mediafire.com"],
+        ["国内网盘","Alibaba","D","115.com 115cdn.com 115cdn.net aliyundrive.com alipan.com pan.baidu.com pcs.baidu.com pan.quark.cn"],
+        ["下载服务","Download","M","sourceforge.net fosshub.com download.mozilla.org downloads.sourceforge.net"],
+        ["BT/PT 下载","Loop","D","opentrackr.org tracker.openbittorrent.com tracker.torrent.eu.org tracker.opentrackr.org"],
+        ["远程访问","Find_My","D","tailscale.com tailscale.io zerotier.com rustdesk.com"],
+        ["网络测速","Speedtest","D","speedtest.net speedtestcustom.com speed.cloudflare.com ipinfo.io ip.sb ifconfig.me"],
+        ["DNS 服务","Server","D","dns.google cloudflare-dns.com dns.quad9.net dns.alidns.com doh.pub dns.adguard-dns.com"],
+        ["身份认证","SSL","M","auth0.com okta.com okta-emea.com duo.com"],
+        ["系统服务","Windows","D","deb.debian.org security.debian.org archive.ubuntu.com security.ubuntu.com mirrors.fedoraproject.org dl-cdn.alpinelinux.org download.proxmox.com enterprise.proxmox.com"],
+        ["新闻资讯","Apple_News","M","bbc.com bbc.co.uk reuters.com cnn.com nytimes.com apnews.com"],
+        ["海外购物","Amazon","M","amazon.com amazon.co.jp ebay.com aliexpress.com"],
+        ["金融支付","PayPal","M","paypal.com paypalobjects.com stripe.com stripe.network wise.com"],
+        ["数字资产","Cryptocurrency","M","binance.com okx.com coinbase.com"],
+        ["在线教育","Bookpedia","M","coursera.org udemy.com edx.org khanacademy.org"],
+        ["地图出行","World_Map","M","openstreetmap.org uber.com booking.com airbnb.com"],
+        ["广告拦截","AdBlack","R",""],
+        ["隐私保护","Lock","R","data.mistat.xiaomi.com telemetry.microsoft.com vortex.data.microsoft.com"],
+        ["恶意网站","Blackhole","R",""],
+        ["追踪统计","Filter","R","google-analytics.com analytics.google.com app-measurement.com mixpanel.com api.segment.io hotjar.com"],
+        ["局域网络","Domestic","D","local lan home.arpa"]
     ];
     const suffixes = [];
     for (const [name,id,policy,domains] of services) {
