@@ -4,14 +4,17 @@
 
 ## 选择模式
 
-修改 routing.js 顶部的 ROUTING_MODE 并保存、重载，使用规则模式。切换后用新连接验证。
+首次安装或升级时保存脚本并重载一次。使用规则模式，在代理面板顶部的「分流模式」点击「黑名单模式」或「白名单模式」。默认首项为黑名单，客户端可能记住上次选择。以后切换无需修改脚本或重新加载。已有长连接可能继续使用原出口，验证时新建连接。
 
-| 值 | 专项规则与原有直连规则之后 | 未命中 |
+| 按匹配顺序 | 黑名单模式 | 白名单模式 |
 | --- | --- | --- |
-| black（默认） | gfw 和 tld-not-cn 走通用代理 | DIRECT |
-| white | LS_Proxy 走通用代理，GEOIP CN 走直接连接 | 通用代理 |
+| 专项服务、广告、局域网和 LS_Direct | 按原策略或新增专项组 | 同左 |
+| PR_gfw、PR_tld-not-cn | 通用代理 | 通用代理 |
+| 其余命中 LS_Proxy | DIRECT | 通用代理 |
+| 剩余 GEOIP CN | 直接连接 | 直接连接 |
+| MATCH | DIRECT | 通用代理 |
 
-参考 [Loyalsoldier](https://github.com/Loyalsoldier/clash-rules) 的分流方式，保留原配置的专项服务、广告、局域网和 LS_Direct 优先级。黑名单增加两个远程规则集，首次使用检查 PR_gfw 和 PR_tld-not-cn 是否下载成功。白名单沿用原 LS_Proxy。两种模式都保留原有 Telegram IP 规则。
+参考 [Loyalsoldier](https://github.com/Loyalsoldier/clash-rules)。为支持即时切换，两种模式共用规则顺序和远程列表。白名单也会代理命中 gfw 或 tld-not-cn 的流量，即使其 IP 属于中国。首次使用检查两个 PR_ 规则集是否下载成功。两个单出口辅助组标记为 hidden，客户端可能仍显示它们。只需操作「分流模式」。
 
 ## 节点与服务
 
@@ -33,7 +36,7 @@
 
 ## 静态测试
 
-在仓库根目录执行以下命令，使用 Node.js 运行原转换器和扩展，检查两种模式的引用、兜底和代表性后缀。测试不下载远程规则，也不模拟 Mihomo 内核。
+在仓库根目录执行以下命令，使用 Node.js 运行原转换器和扩展，在同一配置模拟默认、白名单、切回黑名单，检查策略引用、兜底和代表性后缀。测试不下载远程规则，也不模拟 Mihomo 内核。
 
 ```sh
 node scripts/verge/test.cjs Config/Mihomo/mihomo_convert_args.js scripts/verge/routing.js
