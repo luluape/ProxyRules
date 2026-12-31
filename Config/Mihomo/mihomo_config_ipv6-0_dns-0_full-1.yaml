@@ -32,8 +32,8 @@ proxy-groups:
 - name: 分流模式
   type: select
   proxies:
-  - 黑名单模式
   - 白名单模式
+  - 黑名单模式
 - name: 选择代理
   icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
   type: select

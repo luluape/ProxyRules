@@ -35,7 +35,7 @@
 
 ## 快速开始
 
-标准 Mihomo 配置与转换脚本内置[分流模式及 88 个服务组](scripts/verge/README.md)。默认黑名单，原订阅地址不变。
+标准 Mihomo 配置与转换脚本内置[分流模式及 88 个服务组](scripts/verge/README.md)。默认白名单，原订阅地址不变。
 
 ### Egern (Beta)
 
