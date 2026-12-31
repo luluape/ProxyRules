@@ -1,59 +1,67 @@
-const fs=require("fs"), vm=require("vm"), assert=require("assert");
-const src=fs.readFileSync(process.argv[2],"utf8");
-const overlay=fs.readFileSync(process.argv[3],"utf8");
-{
- const ctx={$arguments:{dns:true},config:{proxies:[{name:"日本 01"},{name:"美国 01"}]}};
- const config=vm.runInNewContext(src+"\nmain(config)",ctx);
- const before=JSON.stringify(config.dns);
- const result=vm.runInNewContext(overlay+'\nmain(config)',{config});
- const groups=result["proxy-groups"], names=groups.map(g=>g.name);
- console.log("Panel",names.length,result.rules.slice(-4));
- assert.equal(JSON.stringify(result.dns),before);
- assert.equal(new Set(names).size,names.length);
- const valid=n=>names.includes(n)||["DIRECT","REJECT","REJECT-DROP","日本 01","美国 01"].includes(n);
- for(const g of groups) for(const n of g.proxies||[])assert(valid(n),n);
- for(const r of result.rules){const [t,p,n]=r.split(",");if(t==="RULE-SET")assert(result["rule-providers"][p],p);assert(valid(n||p),r)}
- assert.equal(result.rules.filter(r=>r.startsWith("MATCH,")).length,1);
- assert.equal(result.rules.at(-1),"MATCH,选择代理");
- assert.equal(groups.find(g=>g.name==="GitHub").proxies[0],"手动选择");
- for(const [host,group] of [["music.youtube.com","YouTube Music"],["accounts.youtube.com","YouTube"],["a.googlevideo.com","YouTube 视频流"],["api.openai.com","OpenAI API"],["tv.applemusic.com","Apple TV"],["outlook.office365.com","Outlook"],["ghcr.io","GHCR"],["raw.githubusercontent.com","GitHub Raw"],["auth.docker.io","Docker 镜像"],["chatgpt.com","OpenAI"],["github.com","GitHub"]]){
- const rule=result.rules.find(r=>{const [t,d]=r.split(",");return t==="DOMAIN-SUFFIX"&&(host===d||host.endsWith("."+d))});
- assert.equal(rule.split(",")[2],group);
- }
-
- const suffixes=result.rules.filter(r=>r.startsWith("DOMAIN-SUFFIX,")).map(r=>r.split(",")[1]);
- assert.equal(new Set(suffixes).size,suffixes.length);
- suffixes.forEach((d,i)=>assert(!suffixes.slice(0,i).some(p=>d.endsWith("."+p)),d));
- assert.equal(names[0],"选择代理");
- assert.equal(groups[0].proxies[0],"手动选择");
- for(const old of ["分流模式","黑名单模式","白名单模式","通用代理"]) assert(!names.includes(old));
- const selected = {"选择代理":"DIRECT", "YouTube":"手动选择", "AI":"手动选择", "手动选择":"日本 01"};
- function resolve(name, seen=new Set()){
-   assert(!seen.has(name), "Cycle at "+name);
-   seen.add(name);
-   const group=groups.find(g=>g.name===name);
-   if(!group || (!selected[name] && !group.proxies?.length)) return name;
-   return resolve(selected[name] || group.proxies[0],seen);
- }
- function route(...hits){
-   const r=result.rules.find(r=>r.startsWith("MATCH,") || hits.includes(r.split(",")[1]));
-   return resolve(r.split(",").at(-1));
- }
- for(const g of groups.filter(g=>g.type==="select" && g.proxies?.length)) resolve(g.name);
- assert.equal(route("googlevideo.com"),"日本 01");
- selected["YouTube 视频流"]="DIRECT";
- assert.equal(route("googlevideo.com"),"DIRECT");
- assert.equal(route("youtube.com"),"日本 01");
- for(const choice of [undefined,"DIRECT","手动选择","DIRECT"]){
-   selected["选择代理"]=choice;
-   assert.equal(route(),choice==="DIRECT"?"DIRECT":"日本 01");
-   assert.equal(route("LS_Proxy","CN"),"日本 01");
-   assert.equal(route("CN"),"DIRECT");
-   assert.equal(route("LS_Direct","PR_gfw"),"DIRECT");
-   for(const hit of ["PR_gfw","PR_tld-not-cn","youtube.com","chatgpt.com","github.com"])
-     assert.equal(route(hit,"CN"),"日本 01");
-   console.log(choice || "default", "PASS");
- }
- selected["AI"]="选择代理";
- assert.equal(route("chatgpt.com"),"DIRECT");
+const fs = require("fs"), vm = require("vm"), assert = require("node:assert/strict");
+const source = fs.readFileSync(process.argv[2],"utf8");
+const overlay = fs.readFileSync(process.argv[3],"utf8");
+const all = ["香港 01","台湾 02","SG-01","日本 01","🇺🇸 US","KR 01","UK-01","德国 01","直布罗陀"];
+function render(names, threshold=0) {
+    const ctx = {$arguments:{dns:true,threshold},config:{proxies:names.map(name=>({name}))}};
+    const result = vm.runInNewContext(source+"\nmain(config)",ctx);
+    const before = JSON.stringify(result);
+    assert.equal(JSON.stringify(vm.runInNewContext(overlay+"\nmain(config)",{config:result})),before);
+    const groups=result["proxy-groups"], keys=groups.map(g=>g.name);
+    const valid = n=>keys.includes(n)||["DIRECT","REJECT","REJECT-DROP",...names].includes(n);
+    assert.equal(keys[0],"选择代理");
+    assert.equal(groups[0].proxies[0],"手动选择");
+    assert.equal(new Set(keys).size,keys.length);
+    assert.equal(new Set(groups.map(g=>g.icon)).size,keys.length);
+    for (const g of groups) for(const n of g.proxies||[]) assert(valid(n),n);
+    for (const r of result.rules) {
+        const [t,p,n]=r.split(",");
+        if(t==="RULE-SET") assert(result["rule-providers"][p],p);
+        assert(valid(n||p),r);
+    }
+    assert.deepEqual(Array.from(result.rules.slice(-5)),["RULE-SET,PR_gfw,手动选择","RULE-SET,PR_tld-not-cn,手动选择","RULE-SET,LS_Proxy,手动选择","GEOIP,CN,直接连接","MATCH,选择代理"]);
+    const hits=new Set(result.rules.map(r=>r.split(",")[2]));
+    for(const name of keys.slice(5,52)) assert(hits.has(name),name);
+    return result;
 }
+const result=render(all);
+const panel=result["proxy-groups"];
+assert.equal(panel.length,61);
+assert.equal(panel.find(g=>g.name==="故障转移").type,"fallback");
+assert.equal(panel.find(g=>g.name==="自动选择").type,"url-test");
+const small=render(["日本 01","美国 01"]);
+assert.equal(small["proxy-groups"].length,54);
+assert(!small["proxy-groups"].some(g=>g.name==="香港节点"));
+assert(render(["CN2GIA | 直布罗陀 02"])["proxy-groups"].some(g=>g.name==="其他节点"));
+assert.equal(render(["德国 家宽"])["proxy-groups"].length,50);
+const suffixes=result.rules.filter(r=>r.startsWith("DOMAIN-SUFFIX,")).map(r=>r.split(",").slice(1));
+assert.equal(new Set(suffixes.map(s=>s[0])).size,suffixes.length);
+function match(host) {
+    return suffixes.find(([d])=>host===d||host.endsWith("."+d))[1];
+}
+for(const [d,n] of suffixes) assert.equal(match(d),n,d);
+for(const [n,domains] of Object.entries({
+    "AI 服务":["chatgpt.com","api.anthropic.com","gemini.google.com","copilot.microsoft.com"],
+    "AI 模型":["huggingface.co","ollama.com"],
+    "开发平台":["github.com","raw.githubusercontent.com","gitlab.com"],
+    "容器镜像":["pkg-containers.githubusercontent.com","ghcr.io","registry-1.docker.io"],
+    "视频平台":["music.youtube.com","i.ytimg.com","rr1.googlevideo.com"],
+    "云计算":["console.aws.amazon.com","cloud.google.com"],
+    "学术科研":["scholar.google.com"],"国内网盘":["115.com"],"游戏平台":["store.steampowered.com","xbox.com"],
+    "Google 服务":["drive.google.com","mail.google.com"],"Apple 服务":["icloud.com","swscan.apple.com"]
+})) for(const d of domains) assert.equal(match(d),n,d);
+const selected={"手动选择":"日本 01"};
+function exitFor(name,seen=new Set()) {
+    assert(!seen.has(name),name);
+    seen.add(name);
+    const g=panel.find(g=>g.name===name);
+    return g && (selected[name]||g.proxies) ? exitFor(selected[name]||g.proxies[0],seen) : name;
+}
+for(const choice of [undefined,"DIRECT","手动选择","美国节点"]) {
+    selected["选择代理"]=choice;
+    assert.equal(exitFor("选择代理"),!choice||choice==="手动选择"?"日本 01":choice);
+    assert.equal(exitFor("AI 服务"),"日本 01");
+    assert.equal(exitFor("远程访问"),"DIRECT");
+    assert.equal(exitFor("恶意网站"),"REJECT");
+}
+console.log("PASS",process.argv[2],panel.length,suffixes.length);

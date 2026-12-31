@@ -174,1527 +174,1036 @@ geox-url:
 
 proxy-groups:
 - name: 选择代理
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f680.png
   type: select
   proxies:
   - 手动选择
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
 - name: 手动选择
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f446.png
+  type: select
   include-all: true
-  type: select
-- name: GitHub
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: GitHub Copilot
-  type: select
-  proxies:
-  - GitHub
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: GitHub 下载
-  type: select
-  proxies:
-  - GitHub
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: GitHub Raw
-  type: select
-  proxies:
-  - GitHub
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: GHCR
-  type: select
-  proxies:
-  - GitHub
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: GitLab
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Docker
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Docker 镜像
-  type: select
-  proxies:
-  - Docker
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: PyPI
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: npm
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Homebrew
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Cloudflare 控制台
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Tailscale
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Discord
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: X Twitter
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Reddit
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Facebook
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Instagram
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: WhatsApp
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Messenger
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: LINE
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Signal
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Slack
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Zoom
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Notion
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: Dropbox
-  type: select
-  proxies:
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin_1.png
-- name: AI
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: OpenAI
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: OpenAI API
-  type: select
-  proxies:
-  - OpenAI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Claude
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Claude API
-  type: select
-  proxies:
-  - Claude
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Gemini
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: NotebookLM
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Grok
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Perplexity
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Microsoft Copilot
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Cursor
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Hugging Face
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Ollama
-  type: select
-  proxies:
-  - AI
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
-- name: Telegram
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: YouTube
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: YouTube Music
-  type: select
-  proxies:
-  - YouTube
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-- name: YouTube 视频流
-  type: select
-  proxies:
-  - YouTube
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-- name: YouTube 图片
-  type: select
-  proxies:
-  - YouTube
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-- name: Netflix
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Spotify
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: TikTok
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Steam
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Steam 商店
-  type: select
-  proxies:
-  - Steam
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
-- name: Steam 社区
-  type: select
-  proxies:
-  - Steam
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
-- name: Steam 下载
-  type: select
-  proxies:
-  - Steam
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
-- name: Game
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Xbox
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: PlayStation
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: Nintendo
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: Epic
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: Battle.net
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: EA
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: Ubisoft
-  type: select
-  proxies:
-  - Game
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
-- name: E-Hentai
-  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Ehentai.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: PornSite
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Pornhub.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: US Media
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
-  type: select
-  proxies:
-  - 美国节点
-  - 选择代理
-  - 手动选择
-  - 直接连接
-- name: Taiwan Media
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
-  type: select
-  proxies:
-  - 台湾节点
-  - 选择代理
-  - 手动选择
-  - 直接连接
-- name: Japan Media
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
-  type: select
-  proxies:
-  - 日本节点
-  - 选择代理
-  - 手动选择
-  - 直接连接
-- name: Global Media
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Disney+
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: Prime Video
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: HBO Max
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: Hulu
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: Twitch
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: BBC iPlayer
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: SoundCloud
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: TIDAL
-  type: select
-  proxies:
-  - Global Media
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
-- name: Apple
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-  type: select
-  proxies:
-  - 直接连接
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-- name: iCloud
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Apple 账户
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Apple 更新
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: App Store
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Apple Music
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Apple TV
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Apple 开发者
-  type: select
-  proxies:
-  - Apple
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-- name: Microsoft
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-  type: select
-  proxies:
-  - 直接连接
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-- name: OneDrive
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Bing
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Microsoft 365
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Outlook
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Teams
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Azure
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Windows 更新
-  type: select
-  proxies:
-  - Microsoft
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-- name: Google
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
-- name: Google 搜索
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google Drive
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Gmail
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google Play
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google Maps
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google Photos
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google 翻译
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google 登录
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google Cloud
-  type: select
-  proxies:
-  - Google
-  - 手动选择
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-- name: Google FCM
-  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Firebase.png
-  type: select
-  proxies:
-  - Google
-  - 直接连接
-- name: Sogou Privacy
-  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Sougou.png
-  type: select
-  proxies:
-  - 直接连接
-  - REJECT
-- name: ADBlock
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png
-  type: select
-  proxies:
-  - REJECT-DROP
-  - REJECT
-  - 直接连接
 - name: 直接连接
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3af.png
   type: select
   proxies:
   - DIRECT
   - 选择代理
-- name: Steam 国内下载
+  - 手动选择
+- name: 自动选择
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/267b.png
+  type: url-test
+  tolerance: 30
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+- name: 故障转移
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f504.png
+  type: fallback
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+- name: AI 服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f916.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
-- name: 哔哩哔哩
+  - 直接连接
+- name: AI 模型
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9e0.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
-- name: 115 网盘
+  - 直接连接
+- name: 开发平台
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f419.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
-- name: 阿里云盘
+  - 直接连接
+- name: 容器镜像
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f433.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
-- name: 百度网盘
+  - 直接连接
+- name: 软件仓库
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e6.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
-- name: 网易云音乐
+  - 直接连接
+- name: 云计算
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2601.png
   type: select
   proxies:
-  - 直接连接
   - 手动选择
   - 选择代理
+  - 自动选择
+  - 故障转移
   - 香港节点
   - 台湾节点
   - 新加坡节点
   - 日本节点
   - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
   - 其他节点
   - DIRECT
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Direct.png
+  - 直接连接
+- name: 网络基础设施
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f310.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: Google 服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f50d.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: Apple 服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f34e.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: Microsoft 服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1fa9f.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 办公协作
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4bc.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 学术科研
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4da.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 即时通信
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f2.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 社交媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ac.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 社区论坛
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5e3.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 邮件服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e7.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 消息推送
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f514.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 视频平台
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f9.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 国际流媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ac.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 港台媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4fa.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 日本媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f38c.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 国内媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ee.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 音乐服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3b5.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 直播平台
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f399.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 短视频
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f1.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 游戏平台
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3ae.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 成人媒体
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f51e.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 国际网盘
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4be.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 国内网盘
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5c2.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 下载服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2b07.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: BT/PT 下载
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9f2.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 远程访问
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3e0.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 网络测速
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e1.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: DNS 服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 身份认证
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f510.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 系统服务
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5a5.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+- name: 新闻资讯
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4f0.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 海外购物
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6d2.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 金融支付
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4b3.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 数字资产
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1fa99.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 在线教育
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 地图出行
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5fa.png
+  type: select
+  proxies:
+  - 手动选择
+  - 选择代理
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+- name: 广告拦截
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6d1.png
+  type: select
+  proxies:
+  - REJECT
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+  - REJECT-DROP
+- name: 隐私保护
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6e1.png
+  type: select
+  proxies:
+  - REJECT
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+  - REJECT-DROP
+- name: 恶意网站
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6ab.png
+  type: select
+  proxies:
+  - REJECT
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+  - REJECT-DROP
+- name: 追踪统计
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+  type: select
+  proxies:
+  - REJECT
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
+  - 直接连接
+  - REJECT-DROP
+- name: 局域网络
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3e1.png
+  type: select
+  proxies:
+  - 直接连接
+  - 选择代理
+  - 手动选择
+  - 自动选择
+  - 故障转移
+  - 香港节点
+  - 台湾节点
+  - 新加坡节点
+  - 日本节点
+  - 美国节点
+  - 韩国节点
+  - 英国节点
+  - 德国节点
+  - 其他节点
+  - DIRECT
 - name: 香港节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
-  include-all: true
-  filter: (?i)香港|港|HK|hk|Hong Kong|HongKong|Hongkong|Hong kong|hongkong|hong kong|🇭🇰
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ed-1f1f0.png
   type: url-test
+  tolerance: 30
   url: https://cp.cloudflare.com/generate_204
-  interval: 60
-  tolerance: 20
-  lazy: false
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)
 - name: 台湾节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
-  include-all: true
-  filter: (?i)台|新北|彰化|TW|Taiwan|TaiWan|Tai wan|Tai Wan|taiwan|tai wan|🇹🇼
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f9-1f1fc.png
   type: url-test
+  tolerance: 30
   url: https://cp.cloudflare.com/generate_204
-  interval: 60
-  tolerance: 20
-  lazy: false
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)
 - name: 新加坡节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
-  include-all: true
-  filter: (?i)新加坡|坡|狮城|SG|Singapore|🇸🇬
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f8-1f1ec.png
   type: url-test
+  tolerance: 30
   url: https://cp.cloudflare.com/generate_204
-  interval: 60
-  tolerance: 20
-  lazy: false
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)
 - name: 日本节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
-  include-all: true
-  filter: (?i)日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan|🇯🇵
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ef-1f1f5.png
   type: url-test
+  tolerance: 30
   url: https://cp.cloudflare.com/generate_204
-  interval: 60
-  tolerance: 20
-  lazy: false
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)
 - name: 美国节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
-  include-all: true
-  filter: (?i)美国|美|US|United States|🇺🇸
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1fa-1f1f8.png
   type: url-test
+  tolerance: 30
   url: https://cp.cloudflare.com/generate_204
-  interval: 60
-  tolerance: 20
-  lazy: false
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)
+- name: 韩国节点
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1f0-1f1f7.png
+  type: url-test
+  tolerance: 30
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)
+- name: 英国节点
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1ec-1f1e7.png
+  type: url-test
+  tolerance: 30
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)
+- name: 德国节点
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f1e9-1f1ea.png
+  type: url-test
+  tolerance: 30
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+  include-all: true
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
+  filter: (?i)德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
 - name: 其他节点
-  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
-  include-all: true
-  exclude-filter: (?i)香港|港|HK|hk|Hong Kong|HongKong|Hongkong|Hong kong|hongkong|hong kong|🇭🇰|台|新北|彰化|TW|Taiwan|TaiWan|Tai wan|Tai Wan|taiwan|tai wan|🇹🇼|新加坡|坡|狮城|SG|Singapore|🇸🇬|日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan|🇯🇵|美国|美|US|United States|🇺🇸
+  icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30f.png
   type: select
-- name: GLOBAL
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   include-all: true
-  type: select
-  proxies:
-  - 选择代理
-  - 香港节点
-  - 台湾节点
-  - 新加坡节点
-  - 日本节点
-  - 美国节点
-  - 其他节点
-  - 手动选择
-  - 直接连接
+  exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地|香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)|台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)|新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)|日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)|美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)|韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)|英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)|德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
 rule-providers:
   AI:
     type: http
@@ -1906,304 +1415,440 @@ rule-providers:
     interval: 86400
     url: https://raw.githubusercontent.com/luluape/ProxyRules/main/Rules/Mihomo/proxy.yaml
     path: ./ruleset/LS_Proxy.yaml
+  BiliBili:
+    type: http
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/BiliBili.yaml
+  Speedtest:
+    type: http
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Speedtest/Speedtest.yaml
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/Speedtest.yaml
+  GlobalScholar:
+    type: http
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalScholar/GlobalScholar.yaml
+    behavior: classical
+    format: yaml
+    interval: 86400
+    path: ./ruleset/GlobalScholar.yaml
+  Threat:
+    type: http
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.mini-onlydomains.txt
+    behavior: domain
+    format: text
+    interval: 86400
+    path: ./ruleset/Threat.text
   PR_gfw:
     type: http
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt
     behavior: domain
     format: yaml
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/gfw.txt
     path: ./ruleset/PR_gfw.yaml
   PR_tld-not-cn:
     type: http
+    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt
     behavior: domain
     format: yaml
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/tld-not-cn.txt
     path: ./ruleset/PR_tld-not-cn.yaml
 rules:
-- DOMAIN-SUFFIX,github-releases.githubusercontent.com,GitHub 下载
-- DOMAIN-SUFFIX,release-assets.githubusercontent.com,GitHub 下载
-- DOMAIN-SUFFIX,pkg-containers.githubusercontent.com,GHCR
-- DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,GitHub Copilot
-- DOMAIN-SUFFIX,cloudresourcemanager.googleapis.com,Google Cloud
-- DOMAIN-SUFFIX,generativelanguage.googleapis.com,Gemini
-- DOMAIN-SUFFIX,production.cloudflare.docker.com,Docker 镜像
-- DOMAIN-SUFFIX,objects.githubusercontent.com,GitHub 下载
-- DOMAIN-SUFFIX,play-lh.googleusercontent.com,Google Play
-- DOMAIN-SUFFIX,drive.usercontent.google.com,Google Drive
-- DOMAIN-SUFFIX,photoslibrary.googleapis.com,Google Photos
-- DOMAIN-SUFFIX,audio-ssl.itunes.apple.com,Apple Music
-- DOMAIN-SUFFIX,play-edge.itunes.apple.com,Apple TV
-- DOMAIN-SUFFIX,raw.githubusercontent.com,GitHub Raw
-- DOMAIN-SUFFIX,developers.cloudflare.com,Cloudflare 控制台
-- DOMAIN-SUFFIX,delivery.mp.microsoft.com,Windows 更新
-- DOMAIN-SUFFIX,appstoreconnect.apple.com,Apple 开发者
-- DOMAIN-SUFFIX,translate.googleapis.com,Google 翻译
-- DOMAIN-SUFFIX,copilot.cloud.microsoft,Microsoft Copilot
-- DOMAIN-SUFFIX,steampipe.akamaized.net,Steam 下载
-- DOMAIN-SUFFIX,dropboxusercontent.com,Dropbox
-- DOMAIN-SUFFIX,playstationnetwork.com,PlayStation
-- DOMAIN-SUFFIX,store.steampowered.com,Steam 商店
-- DOMAIN-SUFFIX,claudeusercontent.com,Claude
-- DOMAIN-SUFFIX,console.anthropic.com,Claude API
-- DOMAIN-SUFFIX,notebooklm.google.com,NotebookLM
-- DOMAIN-SUFFIX,copilot.microsoft.com,Microsoft Copilot
-- DOMAIN-SUFFIX,githubusercontent.com,GitHub
-- DOMAIN-SUFFIX,oauth2.googleapis.com,Google 登录
-- DOMAIN-SUFFIX,outlook.office365.com,Outlook
-- DOMAIN-SUFFIX,teams.cloud.microsoft,Teams
-- DOMAIN-SUFFIX,updates.cdn-apple.com,Apple 更新
-- DOMAIN-SUFFIX,registry-1.docker.io,Docker 镜像
-- DOMAIN-SUFFIX,encrypted.google.com,Google 搜索
-- DOMAIN-SUFFIX,gmail.googleapis.com,Gmail
-- DOMAIN-SUFFIX,translate.google.com,Google 翻译
-- DOMAIN-SUFFIX,management.azure.com,Azure
-- DOMAIN-SUFFIX,update.microsoft.com,Windows 更新
-- DOMAIN-SUFFIX,swdownload.apple.com,Apple 更新
-- DOMAIN-SUFFIX,aod.itunes.apple.com,Apple Music
-- DOMAIN-SUFFIX,hls.itunes.apple.com,Apple TV
-- DOMAIN-SUFFIX,st.dl.bscstorage.net,Steam 国内下载
-- DOMAIN-SUFFIX,platform.openai.com,OpenAI API
-- DOMAIN-SUFFIX,platform.claude.com,Claude API
-- DOMAIN-SUFFIX,aistudio.google.com,Gemini
-- DOMAIN-SUFFIX,codeload.github.com,GitHub 下载
-- DOMAIN-SUFFIX,dash.cloudflare.com,Cloudflare 控制台
-- DOMAIN-SUFFIX,play.googleapis.com,Google Play
-- DOMAIN-SUFFIX,maps.googleapis.com,Google Maps
-- DOMAIN-SUFFIX,accounts.google.com,Google 登录
-- DOMAIN-SUFFIX,teams.microsoft.com,Teams
-- DOMAIN-SUFFIX,azure.microsoft.com,Azure
-- DOMAIN-SUFFIX,developer.apple.com,Apple 开发者
-- DOMAIN-SUFFIX,dl.steam.clngaa.com,Steam 国内下载
-- DOMAIN-SUFFIX,oaiusercontent.com,OpenAI
-- DOMAIN-SUFFIX,api.cloudflare.com,Cloudflare 控制台
-- DOMAIN-SUFFIX,outlook.office.com,Outlook
-- DOMAIN-SUFFIX,icloud-content.com,iCloud
-- DOMAIN-SUFFIX,steamcommunity.com,Steam 社区
-- DOMAIN-SUFFIX,dl.steam.ksyna.com,Steam 国内下载
-- DOMAIN-SUFFIX,api.anthropic.com,Claude API
-- DOMAIN-SUFFIX,gemini.google.com,Gemini
-- DOMAIN-SUFFIX,notebooklm.google,NotebookLM
-- DOMAIN-SUFFIX,githubcopilot.com,GitHub Copilot
-- DOMAIN-SUFFIX,gitlab-static.net,GitLab
-- DOMAIN-SUFFIX,notion-static.com,Notion
-- DOMAIN-SUFFIX,search.google.com,Google 搜索
-- DOMAIN-SUFFIX,photos.google.com,Google Photos
-- DOMAIN-SUFFIX,onedrive.live.com,OneDrive
-- DOMAIN-SUFFIX,windowsupdate.com,Windows 更新
-- DOMAIN-SUFFIX,account.apple.com,Apple 账户
-- DOMAIN-SUFFIX,appleid.apple.com,Apple 账户
-- DOMAIN-SUFFIX,swquery.apple.com,Apple 更新
-- DOMAIN-SUFFIX,tv.applemusic.com,Apple TV
-- DOMAIN-SUFFIX,music.youtube.com,YouTube Music
-- DOMAIN-SUFFIX,iplayer.bbc.co.uk,BBC iPlayer
-- DOMAIN-SUFFIX,githubassets.com,GitHub
-- DOMAIN-SUFFIX,pythonhosted.org,PyPI
-- DOMAIN-SUFFIX,redditstatic.com,Reddit
-- DOMAIN-SUFFIX,cdninstagram.com,Instagram
-- DOMAIN-SUFFIX,drive.google.com,Google Drive
-- DOMAIN-SUFFIX,maps.gstatic.com,Google Maps
-- DOMAIN-SUFFIX,cloud.google.com,Google Cloud
-- DOMAIN-SUFFIX,microsoft365.com,Microsoft 365
-- DOMAIN-SUFFIX,outlook.live.com,Outlook
-- DOMAIN-SUFFIX,portal.azure.com,Azure
-- DOMAIN-SUFFIX,swscan.apple.com,Apple 更新
-- DOMAIN-SUFFIX,swdist.apple.com,Apple 更新
-- DOMAIN-SUFFIX,itunes.apple.com,App Store
-- DOMAIN-SUFFIX,aiv-delivery.net,Prime Video
-- DOMAIN-SUFFIX,xboxservices.com,Xbox
-- DOMAIN-SUFFIX,unrealengine.com,Epic
-- DOMAIN-SUFFIX,steamcontent.com,Steam 下载
-- DOMAIN-SUFFIX,huggingface.com,Hugging Face
-- DOMAIN-SUFFIX,redditmedia.com,Reddit
-- DOMAIN-SUFFIX,docs.google.com,Google Drive
-- DOMAIN-SUFFIX,googledrive.com,Google Drive
-- DOMAIN-SUFFIX,mail.google.com,Gmail
-- DOMAIN-SUFFIX,play.google.com,Google Play
-- DOMAIN-SUFFIX,maps.google.com,Google Maps
-- DOMAIN-SUFFIX,idmsa.apple.com,Apple 账户
-- DOMAIN-SUFFIX,swcdn.apple.com,Apple 更新
-- DOMAIN-SUFFIX,music.apple.com,Apple Music
-- DOMAIN-SUFFIX,googlevideo.com,YouTube 视频流
-- DOMAIN-SUFFIX,disney-plus.net,Disney+
-- DOMAIN-SUFFIX,amazonvideo.com,Prime Video
-- DOMAIN-SUFFIX,playstation.com,PlayStation
-- DOMAIN-SUFFIX,playstation.net,PlayStation
-- DOMAIN-SUFFIX,aliyundrive.com,阿里云盘
-- DOMAIN-SUFFIX,api.openai.com,OpenAI API
-- DOMAIN-SUFFIX,huggingface.co,Hugging Face
-- DOMAIN-SUFFIX,auth.docker.io,Docker 镜像
-- DOMAIN-SUFFIX,discordapp.com,Discord
-- DOMAIN-SUFFIX,discordapp.net,Discord
-- DOMAIN-SUFFIX,slack-edge.com,Slack
-- DOMAIN-SUFFIX,slack-msgs.com,Slack
-- DOMAIN-SUFFIX,dropboxapi.com,Dropbox
-- DOMAIN-SUFFIX,www.google.com,Google 搜索
-- DOMAIN-SUFFIX,googlemail.com,Gmail
-- DOMAIN-SUFFIX,sharepoint.com,Microsoft 365
-- DOMAIN-SUFFIX,teams.live.com,Teams
-- DOMAIN-SUFFIX,mesu.apple.com,Apple 更新
-- DOMAIN-SUFFIX,apps.apple.com,App Store
-- DOMAIN-SUFFIX,applemusic.com,Apple Music
-- DOMAIN-SUFFIX,disneyplus.com,Disney+
-- DOMAIN-SUFFIX,primevideo.com,Prime Video
-- DOMAIN-SUFFIX,bbciplayer.com,BBC iPlayer
-- DOMAIN-SUFFIX,soundcloud.com,SoundCloud
-- DOMAIN-SUFFIX,nintendo.co.jp,Nintendo
-- DOMAIN-SUFFIX,steamchina.com,Steam 国内下载
-- DOMAIN-SUFFIX,oaistatic.com,OpenAI
-- DOMAIN-SUFFIX,anthropic.com,Claude
-- DOMAIN-SUFFIX,perplexity.ai,Perplexity
-- DOMAIN-SUFFIX,cursorapi.com,Cursor
-- DOMAIN-SUFFIX,dockerhub.com,Docker
-- DOMAIN-SUFFIX,tailscale.com,Tailscale
-- DOMAIN-SUFFIX,discord.media,Discord
-- DOMAIN-SUFFIX,instagram.com,Instagram
-- DOMAIN-SUFFIX,messenger.com,Messenger
-- DOMAIN-SUFFIX,line-apps.com,LINE
-- DOMAIN-SUFFIX,line-scdn.net,LINE
-- DOMAIN-SUFFIX,office365.com,Microsoft 365
-- DOMAIN-SUFFIX,icloud.com.cn,iCloud
-- DOMAIN-SUFFIX,gsa.apple.com,Apple 账户
-- DOMAIN-SUFFIX,hbomaxcdn.com,HBO Max
-- DOMAIN-SUFFIX,twitchcdn.net,Twitch
-- DOMAIN-SUFFIX,tidalhifi.com,TIDAL
-- DOMAIN-SUFFIX,epicgames.com,Epic
-- DOMAIN-SUFFIX,epicgames.dev,Epic
-- DOMAIN-SUFFIX,blzstatic.com,Battle.net
-- DOMAIN-SUFFIX,bilivideo.com,哔哩哔哩
-- DOMAIN-SUFFIX,pan.baidu.com,百度网盘
-- DOMAIN-SUFFIX,pcs.baidu.com,百度网盘
-- DOMAIN-SUFFIX,music.163.com,网易云音乐
-- DOMAIN-SUFFIX,music.126.net,网易云音乐
-- DOMAIN-SUFFIX,facebook.com,Facebook
-- DOMAIN-SUFFIX,whatsapp.com,WhatsApp
-- DOMAIN-SUFFIX,whatsapp.net,WhatsApp
-- DOMAIN-SUFFIX,onedrive.com,OneDrive
-- DOMAIN-SUFFIX,appstore.com,App Store
-- DOMAIN-SUFFIX,tv.apple.com,Apple TV
-- DOMAIN-SUFFIX,xboxlive.com,Xbox
-- DOMAIN-SUFFIX,nintendo.com,Nintendo
-- DOMAIN-SUFFIX,nintendo.net,Nintendo
-- DOMAIN-SUFFIX,blizzard.com,Battle.net
-- DOMAIN-SUFFIX,bilibili.com,哔哩哔哩
-- DOMAIN-SUFFIX,chatgpt.com,OpenAI
-- DOMAIN-SUFFIX,yarnpkg.com,npm
-- DOMAIN-SUFFIX,discord.com,Discord
-- DOMAIN-SUFFIX,twitter.com,X Twitter
-- DOMAIN-SUFFIX,zoomcdn.net,Zoom
-- DOMAIN-SUFFIX,notion.site,Notion
-- DOMAIN-SUFFIX,dropbox.com,Dropbox
-- DOMAIN-SUFFIX,outlook.com,Outlook
-- DOMAIN-SUFFIX,hotmail.com,Outlook
-- DOMAIN-SUFFIX,bamgrid.com,Disney+
-- DOMAIN-SUFFIX,aiv-cdn.net,Prime Video
-- DOMAIN-SUFFIX,ubisoft.com,Ubisoft
-- DOMAIN-SUFFIX,openai.com,OpenAI
-- DOMAIN-SUFFIX,claude.com,Claude
-- DOMAIN-SUFFIX,cursor.com,Cursor
-- DOMAIN-SUFFIX,ollama.com,Ollama
-- DOMAIN-SUFFIX,github.com,GitHub
-- DOMAIN-SUFFIX,gitlab.com,GitLab
-- DOMAIN-SUFFIX,docker.com,Docker
-- DOMAIN-SUFFIX,discord.gg,Discord
-- DOMAIN-SUFFIX,reddit.com,Reddit
-- DOMAIN-SUFFIX,signal.org,Signal
-- DOMAIN-SUFFIX,signal.art,Signal
-- DOMAIN-SUFFIX,notion.com,Notion
-- DOMAIN-SUFFIX,office.com,Microsoft 365
-- DOMAIN-SUFFIX,office.net,Microsoft 365
-- DOMAIN-SUFFIX,icloud.com,iCloud
-- DOMAIN-SUFFIX,dssott.com,Disney+
-- DOMAIN-SUFFIX,hbomax.com,HBO Max
-- DOMAIN-SUFFIX,huluim.com,Hulu
-- DOMAIN-SUFFIX,sndcdn.com,SoundCloud
-- DOMAIN-SUFFIX,battle.net,Battle.net
-- DOMAIN-SUFFIX,origin.com,EA
-- DOMAIN-SUFFIX,115cdn.com,115 网盘
-- DOMAIN-SUFFIX,115cdn.net,115 网盘
-- DOMAIN-SUFFIX,alipan.com,阿里云盘
-- DOMAIN-SUFFIX,claude.ai,Claude
-- DOMAIN-SUFFIX,cursor.sh,Cursor
-- DOMAIN-SUFFIX,ollama.ai,Ollama
-- DOMAIN-SUFFIX,github.io,GitHub
-- DOMAIN-SUFFIX,gitlab.io,GitLab
-- DOMAIN-SUFFIX,docker.io,Docker
-- DOMAIN-SUFFIX,npmjs.org,npm
-- DOMAIN-SUFFIX,npmjs.com,npm
-- DOMAIN-SUFFIX,twimg.com,X Twitter
-- DOMAIN-SUFFIX,fbcdn.net,Facebook
-- DOMAIN-SUFFIX,slack.com,Slack
-- DOMAIN-SUFFIX,notion.so,Notion
-- DOMAIN-SUFFIX,gmail.com,Gmail
-- DOMAIN-SUFFIX,ytimg.com,YouTube 图片
-- DOMAIN-SUFFIX,twitch.tv,Twitch
-- DOMAIN-SUFFIX,ttvnw.net,Twitch
-- DOMAIN-SUFFIX,jtvnw.net,Twitch
-- DOMAIN-SUFFIX,tidal.com,TIDAL
-- DOMAIN-SUFFIX,hdslb.com,哔哩哔哩
-- DOMAIN-SUFFIX,grok.com,Grok
-- DOMAIN-SUFFIX,pypi.org,PyPI
-- DOMAIN-SUFFIX,zoom.com,Zoom
-- DOMAIN-SUFFIX,1drv.com,OneDrive
-- DOMAIN-SUFFIX,bing.com,Bing
-- DOMAIN-SUFFIX,bing.net,Bing
-- DOMAIN-SUFFIX,hulu.com,Hulu
-- DOMAIN-SUFFIX,xbox.com,Xbox
-- DOMAIN-SUFFIX,pplx.ai,Perplexity
-- DOMAIN-SUFFIX,ghcr.io,GHCR
-- DOMAIN-SUFFIX,brew.sh,Homebrew
-- DOMAIN-SUFFIX,redd.it,Reddit
-- DOMAIN-SUFFIX,line.me,LINE
-- DOMAIN-SUFFIX,zoom.us,Zoom
-- DOMAIN-SUFFIX,1drv.ms,OneDrive
-- DOMAIN-SUFFIX,max.com,HBO Max
-- DOMAIN-SUFFIX,hbo.com,HBO Max
-- DOMAIN-SUFFIX,hulu.jp,Hulu
-- DOMAIN-SUFFIX,ubi.com,Ubisoft
-- DOMAIN-SUFFIX,115.com,115 网盘
-- DOMAIN-SUFFIX,fb.com,Facebook
-- DOMAIN-SUFFIX,ea.com,EA
-- DOMAIN-SUFFIX,b23.tv,哔哩哔哩
-- DOMAIN-SUFFIX,hf.co,Hugging Face
-- DOMAIN-SUFFIX,x.com,X Twitter
-- DOMAIN-SUFFIX,wa.me,WhatsApp
-- DOMAIN-SUFFIX,x.ai,Grok
-- DOMAIN-SUFFIX,t.co,X Twitter
-- DOMAIN-SUFFIX,m.me,Messenger
-- RULE-SET,YouTubeMusic,YouTube Music
-- DOMAIN-SUFFIX,youtube.com,YouTube
-- DOMAIN-SUFFIX,youtu.be,YouTube
-- DOMAIN-SUFFIX,youtube-nocookie.com,YouTube
-- DOMAIN-SUFFIX,youtubei.googleapis.com,YouTube
-- DOMAIN-SUFFIX,youtube.googleapis.com,YouTube
-- RULE-SET,AI,AI
-- RULE-SET,Telegram,Telegram
-- RULE-SET,LS_TelegramIP,Telegram
-- RULE-SET,YouTube,YouTube
-- RULE-SET,Netflix,Netflix
-- RULE-SET,TikTok,TikTok
-- RULE-SET,Spotify,Spotify
-- RULE-SET,Steam,Steam
-- RULE-SET,Game,Game
-- RULE-SET,E-Hentai,E-Hentai
-- RULE-SET,PornSite,PornSite
-- RULE-SET,Stream_US,US Media
-- RULE-SET,Stream_TW,Taiwan Media
-- RULE-SET,Stream_JP,Japan Media
-- RULE-SET,Stream_Global,Global Media
-- RULE-SET,Apple,Apple
-- RULE-SET,Microsoft,Microsoft
-- RULE-SET,GoogleFCM,Google FCM
-- RULE-SET,Google,Google
-- RULE-SET,SogouPrivacy,Sogou Privacy
-- RULE-SET,ADBlock,ADBlock
-- RULE-SET,LocalNetwork,DIRECT
-- RULE-SET,LocalNetworkIP,DIRECT
-- RULE-SET,LS_LanCIDR,DIRECT
-- RULE-SET,Furrybar,PornSite
-- RULE-SET,Playhorny,Game
-- RULE-SET,Nikke,Game
+- RULE-SET,LocalNetwork,局域网络
+- RULE-SET,LocalNetworkIP,局域网络,no-resolve
+- RULE-SET,LS_LanCIDR,局域网络,no-resolve
+- RULE-SET,Threat,恶意网站
+- DOMAIN-SUFFIX,data.mistat.xiaomi.com,隐私保护
+- DOMAIN-SUFFIX,telemetry.microsoft.com,隐私保护
+- DOMAIN-SUFFIX,vortex.data.microsoft.com,隐私保护
+- DOMAIN-SUFFIX,google-analytics.com,追踪统计
+- DOMAIN-SUFFIX,analytics.google.com,追踪统计
+- DOMAIN-SUFFIX,app-measurement.com,追踪统计
+- DOMAIN-SUFFIX,mixpanel.com,追踪统计
+- DOMAIN-SUFFIX,api.segment.io,追踪统计
+- DOMAIN-SUFFIX,hotjar.com,追踪统计
+- RULE-SET,SogouPrivacy,隐私保护
+- RULE-SET,ADBlock,广告拦截
+- PROCESS-NAME,qbittorrent,BT/PT 下载
+- PROCESS-NAME,qbittorrent-nox,BT/PT 下载
+- PROCESS-NAME,qbittorrent.exe,BT/PT 下载
+- PROCESS-NAME,Transmission,BT/PT 下载
+- PROCESS-NAME,transmission-daemon,BT/PT 下载
+- PROCESS-NAME,deluged,BT/PT 下载
+- DOMAIN-SUFFIX,pkg-containers.githubusercontent.com,容器镜像
+- DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,AI 服务
+- DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI 服务
+- DOMAIN-SUFFIX,fcmregistrations.googleapis.com,消息推送
+- DOMAIN-SUFFIX,tracker.openbittorrent.com,BT/PT 下载
+- DOMAIN-SUFFIX,developers.cloudflare.com,网络基础设施
+- DOMAIN-SUFFIX,downloads.sourceforge.net,下载服务
+- DOMAIN-SUFFIX,mirrors.fedoraproject.org,系统服务
+- DOMAIN-SUFFIX,copilot.cloud.microsoft,AI 服务
+- DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,学术科研
+- DOMAIN-SUFFIX,youtubei.googleapis.com,视频平台
+- DOMAIN-SUFFIX,steampipe.akamaized.net,游戏平台
+- DOMAIN-SUFFIX,console.aws.amazon.com,云计算
+- DOMAIN-SUFFIX,youtube.googleapis.com,视频平台
+- DOMAIN-SUFFIX,playstationnetwork.com,游戏平台
+- DOMAIN-SUFFIX,dropboxusercontent.com,国际网盘
+- DOMAIN-SUFFIX,tracker.torrent.eu.org,BT/PT 下载
+- DOMAIN-SUFFIX,tracker.opentrackr.org,BT/PT 下载
+- DOMAIN-SUFFIX,dl-cdn.alpinelinux.org,系统服务
+- DOMAIN-SUFFIX,enterprise.proxmox.com,系统服务
+- DOMAIN-SUFFIX,claudeusercontent.com,AI 服务
+- DOMAIN-SUFFIX,notebooklm.google.com,AI 服务
+- DOMAIN-SUFFIX,copilot.microsoft.com,AI 服务
+- DOMAIN-SUFFIX,githubusercontent.com,开发平台
+- DOMAIN-SUFFIX,teams.cloud.microsoft,办公协作
+- DOMAIN-SUFFIX,management.azure.com,云计算
+- DOMAIN-SUFFIX,youtube-nocookie.com,视频平台
+- DOMAIN-SUFFIX,st.dl.bscstorage.net,游戏平台
+- DOMAIN-SUFFIX,download.mozilla.org,下载服务
+- DOMAIN-SUFFIX,speed.cloudflare.com,网络测速
+- DOMAIN-SUFFIX,download.proxmox.com,系统服务
+- DOMAIN-SUFFIX,aistudio.google.com,AI 服务
+- DOMAIN-SUFFIX,azure.microsoft.com,云计算
+- DOMAIN-SUFFIX,dash.cloudflare.com,网络基础设施
+- DOMAIN-SUFFIX,teams.microsoft.com,办公协作
+- DOMAIN-SUFFIX,dl.steam.clngaa.com,游戏平台
+- DOMAIN-SUFFIX,speedtestcustom.com,网络测速
+- DOMAIN-SUFFIX,dns.adguard-dns.com,DNS 服务
+- DOMAIN-SUFFIX,security.debian.org,系统服务
+- DOMAIN-SUFFIX,security.ubuntu.com,系统服务
+- DOMAIN-SUFFIX,oaiusercontent.com,AI 服务
+- DOMAIN-SUFFIX,api.cloudflare.com,网络基础设施
+- DOMAIN-SUFFIX,control.akamai.com,网络基础设施
+- DOMAIN-SUFFIX,icloud-content.com,Apple 服务
+- DOMAIN-SUFFIX,scholar.google.com,学术科研
+- DOMAIN-SUFFIX,fcm.googleapis.com,消息推送
+- DOMAIN-SUFFIX,steamcommunity.com,游戏平台
+- DOMAIN-SUFFIX,dl.steam.ksyna.com,游戏平台
+- DOMAIN-SUFFIX,cloudflare-dns.com,DNS 服务
+- DOMAIN-SUFFIX,archive.ubuntu.com,系统服务
+- DOMAIN-SUFFIX,gemini.google.com,AI 服务
+- DOMAIN-SUFFIX,notebooklm.google,AI 服务
+- DOMAIN-SUFFIX,githubcopilot.com,AI 服务
+- DOMAIN-SUFFIX,gitlab-static.net,开发平台
+- DOMAIN-SUFFIX,stackoverflow.com,开发平台
+- DOMAIN-SUFFIX,stackexchange.com,开发平台
+- DOMAIN-SUFFIX,mcr.microsoft.com,容器镜像
+- DOMAIN-SUFFIX,manage.fastly.com,网络基础设施
+- DOMAIN-SUFFIX,onedrive.live.com,Microsoft 服务
+- DOMAIN-SUFFIX,windowsupdate.com,Microsoft 服务
+- DOMAIN-SUFFIX,notion-static.com,办公协作
+- DOMAIN-SUFFIX,iplayer.bbc.co.uk,国际流媒体
+- DOMAIN-SUFFIX,paypalobjects.com,金融支付
+- DOMAIN-SUFFIX,openstreetmap.org,地图出行
+- DOMAIN-SUFFIX,githubassets.com,开发平台
+- DOMAIN-SUFFIX,pythonhosted.org,软件仓库
+- DOMAIN-SUFFIX,proxy.golang.org,软件仓库
+- DOMAIN-SUFFIX,portal.azure.com,云计算
+- DOMAIN-SUFFIX,cloud.google.com,云计算
+- DOMAIN-SUFFIX,digitalocean.com,云计算
+- DOMAIN-SUFFIX,microsoft365.com,Microsoft 服务
+- DOMAIN-SUFFIX,outlook.live.com,Microsoft 服务
+- DOMAIN-SUFFIX,researchgate.net,学术科研
+- DOMAIN-SUFFIX,cdninstagram.com,社交媒体
+- DOMAIN-SUFFIX,redditstatic.com,社区论坛
+- DOMAIN-SUFFIX,mtalk.google.com,消息推送
+- DOMAIN-SUFFIX,aiv-delivery.net,国际流媒体
+- DOMAIN-SUFFIX,steampowered.com,游戏平台
+- DOMAIN-SUFFIX,steamcontent.com,游戏平台
+- DOMAIN-SUFFIX,xboxservices.com,游戏平台
+- DOMAIN-SUFFIX,huggingface.com,AI 模型
+- DOMAIN-SUFFIX,registry.k8s.io,容器镜像
+- DOMAIN-SUFFIX,googledrive.com,Google 服务
+- DOMAIN-SUFFIX,redditmedia.com,社区论坛
+- DOMAIN-SUFFIX,googlevideo.com,视频平台
+- DOMAIN-SUFFIX,dailymotion.com,视频平台
+- DOMAIN-SUFFIX,disney-plus.net,国际流媒体
+- DOMAIN-SUFFIX,amazonvideo.com,国际流媒体
+- DOMAIN-SUFFIX,playstation.com,游戏平台
+- DOMAIN-SUFFIX,playstation.net,游戏平台
+- DOMAIN-SUFFIX,aliyundrive.com,国内网盘
+- DOMAIN-SUFFIX,sourceforge.net,下载服务
+- DOMAIN-SUFFIX,khanacademy.org,在线教育
+- DOMAIN-SUFFIX,huggingface.co,AI 模型
+- DOMAIN-SUFFIX,public.ecr.aws,容器镜像
+- DOMAIN-SUFFIX,aws.amazon.com,云计算
+- DOMAIN-SUFFIX,googlemail.com,Google 服务
+- DOMAIN-SUFFIX,applemusic.com,Apple 服务
+- DOMAIN-SUFFIX,sharepoint.com,Microsoft 服务
+- DOMAIN-SUFFIX,slack-edge.com,办公协作
+- DOMAIN-SUFFIX,slack-msgs.com,办公协作
+- DOMAIN-SUFFIX,teams.live.com,办公协作
+- DOMAIN-SUFFIX,discordapp.com,社区论坛
+- DOMAIN-SUFFIX,discordapp.net,社区论坛
+- DOMAIN-SUFFIX,protonmail.com,邮件服务
+- DOMAIN-SUFFIX,mail.yahoo.com,邮件服务
+- DOMAIN-SUFFIX,push.apple.com,消息推送
+- DOMAIN-SUFFIX,push-apple.com,消息推送
+- DOMAIN-SUFFIX,disneyplus.com,国际流媒体
+- DOMAIN-SUFFIX,primevideo.com,国际流媒体
+- DOMAIN-SUFFIX,bbciplayer.com,国际流媒体
+- DOMAIN-SUFFIX,soundcloud.com,音乐服务
+- DOMAIN-SUFFIX,steamchina.com,游戏平台
+- DOMAIN-SUFFIX,nintendo.co.jp,游戏平台
+- DOMAIN-SUFFIX,dropboxapi.com,国际网盘
+- DOMAIN-SUFFIX,opentrackr.org,BT/PT 下载
+- DOMAIN-SUFFIX,dns.alidns.com,DNS 服务
+- DOMAIN-SUFFIX,deb.debian.org,系统服务
+- DOMAIN-SUFFIX,aliexpress.com,海外购物
+- DOMAIN-SUFFIX,stripe.network,金融支付
+- DOMAIN-SUFFIX,oaistatic.com,AI 服务
+- DOMAIN-SUFFIX,anthropic.com,AI 服务
+- DOMAIN-SUFFIX,perplexity.ai,AI 服务
+- DOMAIN-SUFFIX,cursorapi.com,AI 服务
+- DOMAIN-SUFFIX,civitai.green,AI 模型
+- DOMAIN-SUFFIX,modelscope.ai,AI 模型
+- DOMAIN-SUFFIX,bitbucket.org,开发平台
+- DOMAIN-SUFFIX,dockerhub.com,容器镜像
+- DOMAIN-SUFFIX,icloud.com.cn,Apple 服务
+- DOMAIN-SUFFIX,cdn-apple.com,Apple 服务
+- DOMAIN-SUFFIX,microsoft.com,Microsoft 服务
+- DOMAIN-SUFFIX,office365.com,Microsoft 服务
+- DOMAIN-SUFFIX,line-apps.com,即时通信
+- DOMAIN-SUFFIX,line-scdn.net,即时通信
+- DOMAIN-SUFFIX,messenger.com,即时通信
+- DOMAIN-SUFFIX,instagram.com,社交媒体
+- DOMAIN-SUFFIX,discord.media,社区论坛
+- DOMAIN-SUFFIX,protonmail.ch,邮件服务
+- DOMAIN-SUFFIX,nflxvideo.net,国际流媒体
+- DOMAIN-SUFFIX,hbomaxcdn.com,国际流媒体
+- DOMAIN-SUFFIX,mytvsuper.com,港台媒体
+- DOMAIN-SUFFIX,bilivideo.com,国内媒体
+- DOMAIN-SUFFIX,tidalhifi.com,音乐服务
+- DOMAIN-SUFFIX,twitchcdn.net,直播平台
+- DOMAIN-SUFFIX,tiktokcdn.com,短视频
+- DOMAIN-SUFFIX,epicgames.com,游戏平台
+- DOMAIN-SUFFIX,epicgames.dev,游戏平台
+- DOMAIN-SUFFIX,blzstatic.com,游戏平台
+- DOMAIN-SUFFIX,mediafire.com,国际网盘
+- DOMAIN-SUFFIX,pan.baidu.com,国内网盘
+- DOMAIN-SUFFIX,pcs.baidu.com,国内网盘
+- DOMAIN-SUFFIX,tailscale.com,远程访问
+- DOMAIN-SUFFIX,speedtest.net,网络测速
+- DOMAIN-SUFFIX,dns.quad9.net,DNS 服务
+- DOMAIN-SUFFIX,okta-emea.com,身份认证
+- DOMAIN-SUFFIX,anaconda.org,软件仓库
+- DOMAIN-SUFFIX,anaconda.com,软件仓库
+- DOMAIN-SUFFIX,rubygems.org,软件仓库
+- DOMAIN-SUFFIX,appstore.com,Apple 服务
+- DOMAIN-SUFFIX,onedrive.com,Microsoft 服务
+- DOMAIN-SUFFIX,telegram.org,即时通信
+- DOMAIN-SUFFIX,whatsapp.com,即时通信
+- DOMAIN-SUFFIX,whatsapp.net,即时通信
+- DOMAIN-SUFFIX,facebook.com,社交媒体
+- DOMAIN-SUFFIX,fastmail.com,邮件服务
+- DOMAIN-SUFFIX,vimeocdn.com,视频平台
+- DOMAIN-SUFFIX,gamer.com.tw,港台媒体
+- DOMAIN-SUFFIX,nicovideo.jp,日本媒体
+- DOMAIN-SUFFIX,bilibili.com,国内媒体
+- DOMAIN-SUFFIX,xboxlive.com,游戏平台
+- DOMAIN-SUFFIX,nintendo.com,游戏平台
+- DOMAIN-SUFFIX,nintendo.net,游戏平台
+- DOMAIN-SUFFIX,blizzard.com,游戏平台
+- DOMAIN-SUFFIX,e-hentai.org,成人媒体
+- DOMAIN-SUFFIX,exhentai.org,成人媒体
+- DOMAIN-SUFFIX,pan.quark.cn,国内网盘
+- DOMAIN-SUFFIX,tailscale.io,远程访问
+- DOMAIN-SUFFIX,zerotier.com,远程访问
+- DOMAIN-SUFFIX,rustdesk.com,远程访问
+- DOMAIN-SUFFIX,amazon.co.jp,海外购物
+- DOMAIN-SUFFIX,coinbase.com,数字资产
+- DOMAIN-SUFFIX,coursera.org,在线教育
+- DOMAIN-SUFFIX,chatgpt.com,AI 服务
+- DOMAIN-SUFFIX,civitai.com,AI 模型
+- DOMAIN-SUFFIX,yarnpkg.com,软件仓库
+- DOMAIN-SUFFIX,outlook.com,Microsoft 服务
+- DOMAIN-SUFFIX,hotmail.com,Microsoft 服务
+- DOMAIN-SUFFIX,notion.site,办公协作
+- DOMAIN-SUFFIX,zoomcdn.net,办公协作
+- DOMAIN-SUFFIX,science.org,学术科研
+- DOMAIN-SUFFIX,twitter.com,社交媒体
+- DOMAIN-SUFFIX,threads.net,社交媒体
+- DOMAIN-SUFFIX,threads.com,社交媒体
+- DOMAIN-SUFFIX,discord.com,社区论坛
+- DOMAIN-SUFFIX,youtube.com,视频平台
+- DOMAIN-SUFFIX,netflix.com,国际流媒体
+- DOMAIN-SUFFIX,bamgrid.com,国际流媒体
+- DOMAIN-SUFFIX,aiv-cdn.net,国际流媒体
+- DOMAIN-SUFFIX,spotify.com,音乐服务
+- DOMAIN-SUFFIX,likee.video,短视频
+- DOMAIN-SUFFIX,ubisoft.com,游戏平台
+- DOMAIN-SUFFIX,dropbox.com,国际网盘
+- DOMAIN-SUFFIX,fosshub.com,下载服务
+- DOMAIN-SUFFIX,ifconfig.me,网络测速
+- DOMAIN-SUFFIX,reuters.com,新闻资讯
+- DOMAIN-SUFFIX,nytimes.com,新闻资讯
+- DOMAIN-SUFFIX,binance.com,数字资产
+- DOMAIN-SUFFIX,booking.com,地图出行
+- DOMAIN-SUFFIX,openai.com,AI 服务
+- DOMAIN-SUFFIX,claude.com,AI 服务
+- DOMAIN-SUFFIX,cursor.com,AI 服务
+- DOMAIN-SUFFIX,ollama.com,AI 模型
+- DOMAIN-SUFFIX,github.com,开发平台
+- DOMAIN-SUFFIX,gitlab.com,开发平台
+- DOMAIN-SUFFIX,docker.com,容器镜像
+- DOMAIN-SUFFIX,k8s.gcr.io,容器镜像
+- DOMAIN-SUFFIX,google.com,Google 服务
+- DOMAIN-SUFFIX,icloud.com,Apple 服务
+- DOMAIN-SUFFIX,office.com,Microsoft 服务
+- DOMAIN-SUFFIX,office.net,Microsoft 服务
+- DOMAIN-SUFFIX,notion.com,办公协作
+- DOMAIN-SUFFIX,trello.com,办公协作
+- DOMAIN-SUFFIX,nature.com,学术科研
+- DOMAIN-SUFFIX,signal.org,即时通信
+- DOMAIN-SUFFIX,signal.art,即时通信
+- DOMAIN-SUFFIX,reddit.com,社区论坛
+- DOMAIN-SUFFIX,discord.gg,社区论坛
+- DOMAIN-SUFFIX,dssott.com,国际流媒体
+- DOMAIN-SUFFIX,hbomax.com,国际流媒体
+- DOMAIN-SUFFIX,huluim.com,国际流媒体
+- DOMAIN-SUFFIX,sndcdn.com,音乐服务
+- DOMAIN-SUFFIX,deezer.com,音乐服务
+- DOMAIN-SUFFIX,tiktok.com,短视频
+- DOMAIN-SUFFIX,battle.net,游戏平台
+- DOMAIN-SUFFIX,origin.com,游戏平台
+- DOMAIN-SUFFIX,115cdn.com,国内网盘
+- DOMAIN-SUFFIX,115cdn.net,国内网盘
+- DOMAIN-SUFFIX,alipan.com,国内网盘
+- DOMAIN-SUFFIX,dns.google,DNS 服务
+- DOMAIN-SUFFIX,apnews.com,新闻资讯
+- DOMAIN-SUFFIX,amazon.com,海外购物
+- DOMAIN-SUFFIX,paypal.com,金融支付
+- DOMAIN-SUFFIX,stripe.com,金融支付
+- DOMAIN-SUFFIX,airbnb.com,地图出行
+- DOMAIN-SUFFIX,claude.ai,AI 服务
+- DOMAIN-SUFFIX,cursor.sh,AI 服务
+- DOMAIN-SUFFIX,ollama.ai,AI 模型
+- DOMAIN-SUFFIX,github.io,开发平台
+- DOMAIN-SUFFIX,gitlab.io,开发平台
+- DOMAIN-SUFFIX,docker.io,容器镜像
+- DOMAIN-SUFFIX,npmjs.org,软件仓库
+- DOMAIN-SUFFIX,npmjs.com,软件仓库
+- DOMAIN-SUFFIX,maven.org,软件仓库
+- DOMAIN-SUFFIX,nuget.org,软件仓库
+- DOMAIN-SUFFIX,crates.io,软件仓库
+- DOMAIN-SUFFIX,gmail.com,Google 服务
+- DOMAIN-SUFFIX,apple.com,Apple 服务
+- DOMAIN-SUFFIX,slack.com,办公协作
+- DOMAIN-SUFFIX,notion.so,办公协作
+- DOMAIN-SUFFIX,figma.com,办公协作
+- DOMAIN-SUFFIX,arxiv.org,学术科研
+- DOMAIN-SUFFIX,twimg.com,社交媒体
+- DOMAIN-SUFFIX,fbcdn.net,社交媒体
+- DOMAIN-SUFFIX,quora.com,社区论坛
+- DOMAIN-SUFFIX,proton.me,邮件服务
+- DOMAIN-SUFFIX,ytimg.com,视频平台
+- DOMAIN-SUFFIX,vimeo.com,视频平台
+- DOMAIN-SUFFIX,dmcdn.net,视频平台
+- DOMAIN-SUFFIX,hdslb.com,国内媒体
+- DOMAIN-SUFFIX,iqiyi.com,国内媒体
+- DOMAIN-SUFFIX,youku.com,国内媒体
+- DOMAIN-SUFFIX,tidal.com,音乐服务
+- DOMAIN-SUFFIX,twitch.tv,直播平台
+- DOMAIN-SUFFIX,ttvnw.net,直播平台
+- DOMAIN-SUFFIX,jtvnw.net,直播平台
+- DOMAIN-SUFFIX,ipinfo.io,网络测速
+- DOMAIN-SUFFIX,auth0.com,身份认证
+- DOMAIN-SUFFIX,bbc.co.uk,新闻资讯
+- DOMAIN-SUFFIX,udemy.com,在线教育
+- DOMAIN-SUFFIX,home.arpa,局域网络
+- DOMAIN-SUFFIX,grok.com,AI 服务
+- DOMAIN-SUFFIX,pypi.org,软件仓库
+- DOMAIN-SUFFIX,conda.io,软件仓库
+- DOMAIN-SUFFIX,bing.com,Microsoft 服务
+- DOMAIN-SUFFIX,bing.net,Microsoft 服务
+- DOMAIN-SUFFIX,1drv.com,Microsoft 服务
+- DOMAIN-SUFFIX,zoom.com,办公协作
+- DOMAIN-SUFFIX,ieee.org,学术科研
+- DOMAIN-SUFFIX,v2ex.com,社区论坛
+- DOMAIN-SUFFIX,linux.do,社区论坛
+- DOMAIN-SUFFIX,youtu.be,视频平台
+- DOMAIN-SUFFIX,hulu.com,国际流媒体
+- DOMAIN-SUFFIX,abema.tv,日本媒体
+- DOMAIN-SUFFIX,v.qq.com,国内媒体
+- DOMAIN-SUFFIX,qiyi.com,国内媒体
+- DOMAIN-SUFFIX,kick.com,直播平台
+- DOMAIN-SUFFIX,kwai.com,短视频
+- DOMAIN-SUFFIX,xbox.com,游戏平台
+- DOMAIN-SUFFIX,okta.com,身份认证
+- DOMAIN-SUFFIX,ebay.com,海外购物
+- DOMAIN-SUFFIX,wise.com,金融支付
+- DOMAIN-SUFFIX,uber.com,地图出行
+- DOMAIN-SUFFIX,pplx.ai,AI 服务
+- DOMAIN-SUFFIX,ghcr.io,容器镜像
+- DOMAIN-SUFFIX,quay.io,容器镜像
+- DOMAIN-SUFFIX,brew.sh,软件仓库
+- DOMAIN-SUFFIX,1drv.ms,Microsoft 服务
+- DOMAIN-SUFFIX,zoom.us,办公协作
+- DOMAIN-SUFFIX,doi.org,学术科研
+- DOMAIN-SUFFIX,line.me,即时通信
+- DOMAIN-SUFFIX,redd.it,社区论坛
+- DOMAIN-SUFFIX,max.com,国际流媒体
+- DOMAIN-SUFFIX,hbo.com,国际流媒体
+- DOMAIN-SUFFIX,kktv.me,港台媒体
+- DOMAIN-SUFFIX,tver.jp,日本媒体
+- DOMAIN-SUFFIX,dmm.com,日本媒体
+- DOMAIN-SUFFIX,hulu.jp,日本媒体
+- DOMAIN-SUFFIX,scdn.co,音乐服务
+- DOMAIN-SUFFIX,ubi.com,游戏平台
+- DOMAIN-SUFFIX,mega.nz,国际网盘
+- DOMAIN-SUFFIX,mega.io,国际网盘
+- DOMAIN-SUFFIX,box.com,国际网盘
+- DOMAIN-SUFFIX,115.com,国内网盘
+- DOMAIN-SUFFIX,doh.pub,DNS 服务
+- DOMAIN-SUFFIX,duo.com,身份认证
+- DOMAIN-SUFFIX,bbc.com,新闻资讯
+- DOMAIN-SUFFIX,cnn.com,新闻资讯
+- DOMAIN-SUFFIX,okx.com,数字资产
+- DOMAIN-SUFFIX,edx.org,在线教育
+- DOMAIN-SUFFIX,gcr.io,容器镜像
+- DOMAIN-SUFFIX,fb.com,社交媒体
+- DOMAIN-SUFFIX,viu.tv,港台媒体
+- DOMAIN-SUFFIX,b23.tv,国内媒体
+- DOMAIN-SUFFIX,ea.com,游戏平台
+- DOMAIN-SUFFIX,hf.co,AI 模型
+- DOMAIN-SUFFIX,wa.me,即时通信
+- DOMAIN-SUFFIX,x.com,社交媒体
+- DOMAIN-SUFFIX,ip.sb,网络测速
+- DOMAIN-SUFFIX,local,局域网络
+- DOMAIN-SUFFIX,x.ai,AI 服务
+- DOMAIN-SUFFIX,t.me,即时通信
+- DOMAIN-SUFFIX,m.me,即时通信
+- DOMAIN-SUFFIX,t.co,社交媒体
+- DOMAIN-SUFFIX,lan,局域网络
+- RULE-SET,GoogleFCM,消息推送
+- RULE-SET,YouTubeMusic,视频平台
+- RULE-SET,YouTube,视频平台
+- RULE-SET,AI,AI 服务
+- RULE-SET,Telegram,即时通信
+- RULE-SET,LS_TelegramIP,即时通信,no-resolve
+- RULE-SET,Netflix,国际流媒体
+- RULE-SET,TikTok,短视频
+- RULE-SET,Spotify,音乐服务
+- RULE-SET,Steam,游戏平台
+- RULE-SET,Game,游戏平台
+- RULE-SET,E-Hentai,成人媒体
+- RULE-SET,PornSite,成人媒体
+- RULE-SET,BiliBili,国内媒体
+- RULE-SET,Speedtest,网络测速
+- RULE-SET,GlobalScholar,学术科研
+- RULE-SET,Stream_TW,港台媒体
+- RULE-SET,Stream_JP,日本媒体
+- RULE-SET,Stream_US,国际流媒体
+- RULE-SET,Stream_Global,国际流媒体
+- RULE-SET,Apple,Apple 服务
+- RULE-SET,Microsoft,Microsoft 服务
+- RULE-SET,Google,Google 服务
+- RULE-SET,Furrybar,成人媒体
+- RULE-SET,Playhorny,游戏平台
+- RULE-SET,Nikke,游戏平台
 - RULE-SET,LS_Direct,直接连接
 - RULE-SET,PR_gfw,手动选择
 - RULE-SET,PR_tld-not-cn,手动选择
