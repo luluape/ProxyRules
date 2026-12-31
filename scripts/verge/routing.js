@@ -1,13 +1,6 @@
 // Clash Verge Rev • ProxyRules Mihomo • run after subscription conversion.
-// Change black to white and reload the profile to switch modes.
-const ROUTING_MODE = "black";
-
+// Switch via the first selector. Both rule sets stay loaded.
 function main(config) {
-    return applyRouting(config, ROUTING_MODE);
-}
-
-function applyRouting(config, mode) {
-    if (mode !== "black" && mode !== "white") throw Error("Use black or white");
     const groups = config["proxy-groups"] || [];
     const names = groups.map(g => g.name);
     const providers = Object.assign({}, config["rule-providers"]);
@@ -62,19 +55,25 @@ function applyRouting(config, mode) {
         if (before[r]) out.push(...before[r]);
         out.push(r);
     }
-    if (mode === "black") {
-        for (const file of ["gfw", "tld-not-cn"]) {
-            const key = "PR_" + file;
-            providers[key] = {type:"http", behavior:"domain", format:"yaml", interval:86400,
-                url:"https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/" + file + ".txt",
-                path:"./ruleset/" + key + ".yaml"};
-            out.push("RULE-SET," + key + ",通用代理");
-        }
-        out.push("MATCH,DIRECT");
-    } else {
-        out.push("RULE-SET,LS_Proxy,通用代理","GEOIP,CN,直接连接","MATCH,通用代理");
+    for (const file of ["gfw", "tld-not-cn"]) {
+        const key = "PR_" + file;
+        providers[key] = {type:"http", behavior:"domain", format:"yaml", interval:86400,
+            url:"https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/" + file + ".txt",
+            path:"./ruleset/" + key + ".yaml"};
+        out.push("RULE-SET," + key + ",通用代理");
     }
-    config["proxy-groups"] = groups.slice(0,2).concat(extra, groups.slice(2));
+    // A single live selector controls both the proxy-only list and fallback.
+    out.push("RULE-SET,LS_Proxy,分流模式","GEOIP,CN,直接连接","MATCH,分流模式");
+    const modes = [
+        {name:"分流模式", type:"select", proxies:["黑名单模式","白名单模式"]},
+        {name:"黑名单模式", type:"select", hidden:true, proxies:["DIRECT"]},
+        {name:"白名单模式", type:"select", hidden:true, proxies:["通用代理"]}
+    ];
+    for (const g of modes) {
+        if (names.includes(g.name) || (config.proxies || []).some(p => p.name === g.name))
+            throw Error("Duplicate group " + g.name);
+    }
+    config["proxy-groups"] = [modes[0]].concat(groups.slice(0,2), extra, groups.slice(2), modes.slice(1));
     config["rule-providers"] = providers;
     config.rules = out;
     return config;
