@@ -1227,6 +1227,106 @@ proxy-groups:
   type: select
   include-all: true
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地|香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)|台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)|新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)|日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)|美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)|韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)|英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)|德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
+- name: AI
+  type: select
+  hidden: true
+  proxies:
+  - AI 服务
+- name: Telegram
+  type: select
+  hidden: true
+  proxies:
+  - 即时通信
+- name: YouTube
+  type: select
+  hidden: true
+  proxies:
+  - 视频平台
+- name: Netflix
+  type: select
+  hidden: true
+  proxies:
+  - 国际流媒体
+- name: Spotify
+  type: select
+  hidden: true
+  proxies:
+  - 音乐服务
+- name: TikTok
+  type: select
+  hidden: true
+  proxies:
+  - 短视频
+- name: Steam
+  type: select
+  hidden: true
+  proxies:
+  - 游戏平台
+- name: Game
+  type: select
+  hidden: true
+  proxies:
+  - 游戏平台
+- name: E-Hentai
+  type: select
+  hidden: true
+  proxies:
+  - 成人媒体
+- name: PornSite
+  type: select
+  hidden: true
+  proxies:
+  - 成人媒体
+- name: US Media
+  type: select
+  hidden: true
+  proxies:
+  - 国际流媒体
+- name: Taiwan Media
+  type: select
+  hidden: true
+  proxies:
+  - 港台媒体
+- name: Japan Media
+  type: select
+  hidden: true
+  proxies:
+  - 日本媒体
+- name: Global Media
+  type: select
+  hidden: true
+  proxies:
+  - 国际流媒体
+- name: Apple
+  type: select
+  hidden: true
+  proxies:
+  - Apple 服务
+- name: Microsoft
+  type: select
+  hidden: true
+  proxies:
+  - Microsoft 服务
+- name: Google
+  type: select
+  hidden: true
+  proxies:
+  - Google 服务
+- name: Google FCM
+  type: select
+  hidden: true
+  proxies:
+  - 消息推送
+- name: Sogou Privacy
+  type: select
+  hidden: true
+  proxies:
+  - 隐私保护
+- name: ADBlock
+  type: select
+  hidden: true
+  proxies:
+  - 广告拦截
 rule-providers:
   AI:
     type: http
