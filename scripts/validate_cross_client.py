@@ -170,6 +170,10 @@ def validate(root):
             services = ["AI 服务","AI 模型","开发平台","容器镜像","软件仓库","云计算","网络基础设施","Google 服务","Apple 服务","Microsoft 服务","办公协作","学术科研","即时通信","社交媒体","社区论坛","邮件服务","消息推送","视频平台","国际流媒体","港台媒体","日本媒体","国内媒体","音乐服务","直播平台","短视频","游戏平台","成人媒体","国际网盘","国内网盘","下载服务","BT/PT 下载","远程访问","网络测速","DNS 服务","身份认证","系统服务","新闻资讯","海外购物","金融支付","数字资产","在线教育","地图出行","广告拦截","隐私保护","恶意网站","追踪统计","局域网络"]
             expected_groups = ["选择代理", "手动选择", "直接连接", "自动选择", "故障转移"] + services + [
                 "香港节点", "台湾节点", "新加坡节点", "日本节点", "美国节点", "韩国节点", "英国节点", "德国节点", "其他节点"]
+            aliases = {g["name"]: g["proxies"] for g in doc["proxy-groups"] if g.get("hidden")}
+            compare(client, sorted(aliases), sorted(set(groups[client]) - set(expected_groups) - {"GLOBAL"}), "legacy targets")
+            require(aliases.get("AI") == ["AI 服务"] and all(len(v) == 1 and v[0] in services for v in aliases.values()), "invalid legacy mapping")
+            names = [g["name"] for g in doc["proxy-groups"] if not g.get("hidden")]
             require(doc["proxy-groups"][0]["proxies"][0] == "手动选择", "Mihomo: unexpected default exit")
             provider_ids.extend(["BiliBili", "Speedtest", "GlobalScholar", "Threat", "PR_gfw", "PR_tld-not-cn"])
             compare(client, sorted(k for k, _ in expected), sorted(provider_ids), "provider coverage")

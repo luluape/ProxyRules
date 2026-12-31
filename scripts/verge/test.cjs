@@ -12,28 +12,37 @@ function render(names, threshold=0) {
     assert.equal(keys[0],"选择代理");
     assert.equal(groups[0].proxies[0],"手动选择");
     assert.equal(new Set(keys).size,keys.length);
-    assert.equal(new Set(groups.map(g=>g.icon)).size,keys.length);
+    const visible=groups.filter(g=>!g.hidden);
+    assert.equal(new Set(visible.map(g=>g.icon)).size,visible.length);
+    for(const g of groups.filter(g=>g.hidden)) {
+        assert.equal(g.proxies.length,1);
+        assert(visible.some(v=>v.name===g.proxies[0]));
+    }
     for (const g of groups) for(const n of g.proxies||[]) assert(valid(n),n);
-    for (const r of result.rules) {
+    for (const r of ["DOMAIN-SUFFIX,deepseek.com,AI",...result.rules]) {
         const [t,p,n]=r.split(",");
         if(t==="RULE-SET") assert(result["rule-providers"][p],p);
         assert(valid(n||p),r);
     }
     assert.deepEqual(Array.from(result.rules.slice(-5)),["RULE-SET,PR_gfw,手动选择","RULE-SET,PR_tld-not-cn,手动选择","RULE-SET,LS_Proxy,手动选择","GEOIP,CN,直接连接","MATCH,选择代理"]);
     const hits=new Set(result.rules.map(r=>r.split(",")[2]));
-    for(const name of keys.slice(5,52)) assert(hits.has(name),name);
+    for(const name of visible.map(g=>g.name).slice(5,52)) assert(hits.has(name),name);
     return result;
 }
 const result=render(all);
 const panel=result["proxy-groups"];
-assert.equal(panel.length,61);
+const visibleCount = list=>list.filter(g=>!g.hidden).length;
+assert.equal(visibleCount(panel),61);
+assert.equal(panel.filter(g=>g.hidden).length,20);
+assert.equal(panel.find(g=>g.name==="AI").proxies[0],"AI 服务");
+assert.equal(render(["AI","日本 01"])["proxy-groups"].some(g=>g.name==="AI"),false);
 assert.equal(panel.find(g=>g.name==="故障转移").type,"fallback");
 assert.equal(panel.find(g=>g.name==="自动选择").type,"url-test");
 const small=render(["日本 01","美国 01"]);
-assert.equal(small["proxy-groups"].length,54);
+assert.equal(visibleCount(small["proxy-groups"]),54);
 assert(!small["proxy-groups"].some(g=>g.name==="香港节点"));
 assert(render(["CN2GIA | 直布罗陀 02"])["proxy-groups"].some(g=>g.name==="其他节点"));
-assert.equal(render(["德国 家宽"])["proxy-groups"].length,50);
+assert.equal(visibleCount(render(["德国 家宽"])["proxy-groups"]),50);
 const suffixes=result.rules.filter(r=>r.startsWith("DOMAIN-SUFFIX,")).map(r=>r.split(",").slice(1));
 assert.equal(new Set(suffixes.map(s=>s[0])).size,suffixes.length);
 function match(host) {
@@ -64,4 +73,8 @@ for(const choice of [undefined,"DIRECT","手动选择","美国节点"]) {
     assert.equal(exitFor("远程访问"),"DIRECT");
     assert.equal(exitFor("恶意网站"),"REJECT");
 }
+selected["AI 服务"]="DIRECT";
+assert.equal(exitFor("AI"),"DIRECT");
+selected["AI 服务"]="手动选择";
+assert.equal(exitFor("AI"),"日本 01");
 console.log("PASS",process.argv[2],panel.length,suffixes.length);

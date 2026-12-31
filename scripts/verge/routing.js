@@ -100,7 +100,34 @@ function main(config) {
         panel.push(select(name,id,options.filter((v,i)=>options.indexOf(v)===i)));
         if (domains) for (const d of domains.split(" ")) suffixes.push([d,name]);
     }
-    config["proxy-groups"] = panel.concat(areas);
+    // Verge and Sub-Store may prepend rules AFTER conversion. Keep old targets resolvable.
+    const legacy = {
+        "AI": "AI 服务",
+        "Telegram": "即时通信",
+        "YouTube": "视频平台",
+        "Netflix": "国际流媒体",
+        "Spotify": "音乐服务",
+        "TikTok": "短视频",
+        "Steam": "游戏平台",
+        "Game": "游戏平台",
+        "E-Hentai": "成人媒体",
+        "PornSite": "成人媒体",
+        "US Media": "国际流媒体",
+        "Taiwan Media": "港台媒体",
+        "Japan Media": "日本媒体",
+        "Global Media": "国际流媒体",
+        "Apple": "Apple 服务",
+        "Microsoft": "Microsoft 服务",
+        "Google": "Google 服务",
+        "Google FCM": "消息推送",
+        "Sogou Privacy": "隐私保护",
+        "ADBlock": "广告拦截"
+    };
+    const occupied = new Set((config.proxies || []).map(p=>p.name));
+    const aliases = Object.keys(legacy).filter(name=>!occupied.has(name)).map(name=>({
+        name, type:"select", hidden:true, proxies:[legacy[name]]
+    }));
+    config["proxy-groups"] = panel.concat(areas,aliases);
     const providers = Object.assign({},config["rule-providers"]);
     function remote(name,url,behavior,format) {
         providers[name]={type:"http",url,behavior,format,interval:86400,path:"./ruleset/"+name+"."+format};
