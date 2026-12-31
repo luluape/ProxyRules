@@ -25,7 +25,7 @@ const overlay=fs.readFileSync(process.argv[3],"utf8");
  assert.equal(new Set(suffixes).size,suffixes.length);
  suffixes.forEach((d,i)=>assert(!suffixes.slice(0,i).some(p=>d.endsWith("."+p)),d));
  assert.equal(names[0],"分流模式");
- assert.deepEqual([...groups[0].proxies],["黑名单模式","白名单模式"]);
+ assert.deepEqual([...groups[0].proxies],["白名单模式","黑名单模式"]);
  const selected = {"选择代理":"DIRECT", "YouTube":"手动选择", "AI":"手动选择", "手动选择":"日本 01"};
  function resolve(name, seen=new Set()){
    assert(!seen.has(name), "Cycle at "+name);
@@ -43,9 +43,9 @@ const overlay=fs.readFileSync(process.argv[3],"utf8");
  selected["YouTube 视频流"]="DIRECT";
  assert.equal(route("googlevideo.com"),"DIRECT");
  assert.equal(route("youtube.com"),"日本 01");
- for(const mode of [undefined,"白名单模式","黑名单模式"]){
+ for(const mode of [undefined,"黑名单模式","白名单模式"]){
    selected["分流模式"]=mode;
-   const expected=mode==="白名单模式"?"日本 01":"DIRECT";
+   const expected=mode!=="黑名单模式"?"日本 01":"DIRECT";
    assert.equal(route(),expected);
    assert.equal(route("LS_Proxy","CN"),expected);
    assert.equal(route("CN"),"DIRECT");

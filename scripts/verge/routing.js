@@ -146,7 +146,7 @@ function main(config) {
     // A single live selector controls both the proxy-only list and fallback.
     out.push("RULE-SET,LS_Proxy,分流模式","GEOIP,CN,直接连接","MATCH,分流模式");
     const modes = [
-        {name:"分流模式", type:"select", proxies:["黑名单模式","白名单模式"]},
+        {name:"分流模式", type:"select", proxies:["白名单模式","黑名单模式"]},
         {name:"黑名单模式", type:"select", hidden:true, proxies:["DIRECT"]},
         {name:"白名单模式", type:"select", hidden:true, proxies:["通用代理"]}
     ];
