@@ -16,11 +16,14 @@ const overlay=fs.readFileSync(process.argv[3],"utf8");
  assert.equal(result.rules.filter(r=>r.startsWith("MATCH,")).length,1);
  assert.equal(result.rules.at(-1),"MATCH,分流模式");
  assert.equal(groups.find(g=>g.name==="通用代理").proxies[0],"手动选择");
- for(const [host,group] of [["music.youtube.com","YouTube Music"],["accounts.youtube.com","YouTube"],["a.googlevideo.com","YouTube"],["chatgpt.com","OpenAI"],["github.com","GitHub"]]){
+ for(const [host,group] of [["music.youtube.com","YouTube Music"],["accounts.youtube.com","YouTube"],["a.googlevideo.com","YouTube 视频流"],["api.openai.com","OpenAI API"],["tv.applemusic.com","Apple TV"],["outlook.office365.com","Outlook"],["ghcr.io","GHCR"],["raw.githubusercontent.com","GitHub Raw"],["auth.docker.io","Docker 镜像"],["chatgpt.com","OpenAI"],["github.com","GitHub"]]){
  const rule=result.rules.find(r=>{const [t,d]=r.split(",");return t==="DOMAIN-SUFFIX"&&(host===d||host.endsWith("."+d))});
  assert.equal(rule.split(",")[2],group);
  }
 
+ const suffixes=result.rules.filter(r=>r.startsWith("DOMAIN-SUFFIX,")).map(r=>r.split(",")[1]);
+ assert.equal(new Set(suffixes).size,suffixes.length);
+ suffixes.forEach((d,i)=>assert(!suffixes.slice(0,i).some(p=>d.endsWith("."+p)),d));
  assert.equal(names[0],"分流模式");
  assert.deepEqual([...groups[0].proxies],["黑名单模式","白名单模式"]);
  const selected = {"选择代理":"DIRECT", "YouTube":"手动选择", "AI":"手动选择", "手动选择":"日本 01"};
@@ -28,13 +31,18 @@ const overlay=fs.readFileSync(process.argv[3],"utf8");
    assert(!seen.has(name), "Cycle at "+name);
    seen.add(name);
    const group=groups.find(g=>g.name===name);
-   if(!group) return name;
+   if(!group || (!selected[name] && !group.proxies?.length)) return name;
    return resolve(selected[name] || group.proxies[0],seen);
  }
  function route(...hits){
    const r=result.rules.find(r=>r.startsWith("MATCH,") || hits.includes(r.split(",")[1]));
    return resolve(r.split(",").at(-1));
  }
+ for(const g of groups.filter(g=>g.type==="select" && g.proxies?.length)) resolve(g.name);
+ assert.equal(route("googlevideo.com"),"日本 01");
+ selected["YouTube 视频流"]="DIRECT";
+ assert.equal(route("googlevideo.com"),"DIRECT");
+ assert.equal(route("youtube.com"),"日本 01");
  for(const mode of [undefined,"白名单模式","黑名单模式"]){
    selected["分流模式"]=mode;
    const expected=mode==="白名单模式"?"日本 01":"DIRECT";
