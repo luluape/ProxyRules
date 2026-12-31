@@ -436,7 +436,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 港台媒体
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/HKMTMedia.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   type: select
   proxies:
   - 手动选择
@@ -455,7 +455,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 日本媒体
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AbemaTV.png
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
   type: select
   proxies:
   - 手动选择
@@ -569,7 +569,7 @@ proxy-groups:
   - DIRECT
   - 直接连接
 - name: 成人媒体
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Pornhub.png
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Ehentai.png
   type: select
   proxies:
   - 手动选择
@@ -894,7 +894,7 @@ proxy-groups:
   - 直接连接
   - REJECT-DROP
 - name: 隐私保护
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Lock.png
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Sougou.png
   type: select
   proxies:
   - REJECT
@@ -976,7 +976,7 @@ proxy-groups:
   - 其他节点
   - DIRECT
 - name: 香港节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -986,7 +986,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)
 - name: 台湾节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -996,7 +996,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)
 - name: 新加坡节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1006,7 +1006,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)
 - name: 日本节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1016,7 +1016,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)
 - name: 美国节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1026,7 +1026,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)
 - name: 韩国节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Korea.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1036,7 +1036,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)
 - name: 英国节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_Kingdom.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1046,7 +1046,7 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)
 - name: 德国节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Germany.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Germany.png
   type: url-test
   tolerance: 30
   url: https://cp.cloudflare.com/generate_204
@@ -1056,107 +1056,127 @@ proxy-groups:
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地
   filter: (?i)德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
 - name: 其他节点
-  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
+  icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
   type: select
   include-all: true
   exclude-filter: (?i)家宽|家庭|家庭宽带|商宽|商业宽带|星链|Starlink|落地|香港|Hong ?Kong|🇭🇰|(^|[^a-z])(HK)([^a-z]|$)|台湾|台灣|台湾省|台北|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW)([^a-z]|$)|新加坡|狮城|Singapore|🇸🇬|(^|[^a-z])(SG)([^a-z]|$)|日本|东京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP)([^a-z]|$)|美国|美國|洛杉矶|United States|America|🇺🇸|(^|[^a-z])(US|USA)([^a-z]|$)|韩国|韓國|首尔|Korea|Seoul|🇰🇷|(^|[^a-z])(KR)([^a-z]|$)|英国|英國|伦敦|London|United Kingdom|Britain|🇬🇧|(^|[^a-z])(UK|GB)([^a-z]|$)|德国|德國|法兰克福|Germany|Frankfurt|🇩🇪|(^|[^a-z])(DE)([^a-z]|$)
 - name: AI
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
   hidden: true
   proxies:
   - AI 服务
 - name: Telegram
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
   hidden: true
   proxies:
   - 即时通信
 - name: YouTube
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
   hidden: true
   proxies:
   - 视频平台
 - name: Netflix
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Netflix.png
   hidden: true
   proxies:
   - 国际流媒体
 - name: Spotify
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
   hidden: true
   proxies:
   - 音乐服务
 - name: TikTok
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
   hidden: true
   proxies:
   - 短视频
 - name: Steam
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
   hidden: true
   proxies:
   - 游戏平台
 - name: Game
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png
   hidden: true
   proxies:
   - 游戏平台
 - name: E-Hentai
   type: select
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Ehentai.png
   hidden: true
   proxies:
   - 成人媒体
 - name: PornSite
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Pornhub.png
   hidden: true
   proxies:
   - 成人媒体
 - name: US Media
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
   hidden: true
   proxies:
   - 国际流媒体
 - name: Taiwan Media
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
   hidden: true
   proxies:
   - 港台媒体
 - name: Japan Media
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
   hidden: true
   proxies:
   - 日本媒体
 - name: Global Media
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/DomesticMedia.png
   hidden: true
   proxies:
   - 国际流媒体
 - name: Apple
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
   hidden: true
   proxies:
   - Apple 服务
 - name: Microsoft
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
   hidden: true
   proxies:
   - Microsoft 服务
 - name: Google
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
   hidden: true
   proxies:
   - Google 服务
 - name: Google FCM
   type: select
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Firebase.png
   hidden: true
   proxies:
   - 消息推送
 - name: Sogou Privacy
   type: select
+  icon: https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Sougou.png
   hidden: true
   proxies:
   - 隐私保护
 - name: ADBlock
   type: select
+  icon: https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AdBlack.png
   hidden: true
   proxies:
   - 广告拦截

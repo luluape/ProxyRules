@@ -7,6 +7,10 @@ function render(names, threshold=0) {
     const result = vm.runInNewContext(source+"\nmain(config)",ctx);
     const before = JSON.stringify(result);
     assert.equal(JSON.stringify(vm.runInNewContext(overlay+"\nmain(config)",{config:result})),before);
+    const stale=JSON.parse(before);
+    for(const g of stale["proxy-groups"]) g.icon="stale";
+    const fixed=vm.runInNewContext(overlay+"\nmain(config)",{config:stale});
+    for (const g of result["proxy-groups"]) assert.equal(fixed["proxy-groups"].find(v=>v.name===g.name).icon,g.icon);
     const groups=result["proxy-groups"], keys=groups.map(g=>g.name);
     const valid = n=>keys.includes(n)||["DIRECT","REJECT","REJECT-DROP",...names].includes(n);
     assert.equal(keys[0],"选择代理");
@@ -15,8 +19,9 @@ function render(names, threshold=0) {
     const visible=groups.filter(g=>!g.hidden);
     assert.equal(new Set(visible.map(g=>g.icon)).size,visible.length);
     for (const g of visible) {
-        const root = g.name === "消息推送" ? "luluape/CustomProxyRuleset@main/Icons/" : "Koolson/Qure@master/IconSet/Color/";
-        assert(g.icon.startsWith("https://cdn.jsdelivr.net/gh/"+root) && g.icon.endsWith(".png"), g.name);
+        const root = ["消息推送","隐私保护","成人媒体"].includes(g.name) ? "luluape/CustomProxyRuleset@main/Icons/" : "Koolson/Qure@master/IconSet/Color/";
+        const host = g.name.endsWith("节点") ? "testingcf" : "cdn";
+        assert(g.icon.startsWith("https://"+host+".jsdelivr.net/gh/"+root) && g.icon.endsWith(".png"), g.name);
     }
     for(const g of groups.filter(g=>g.hidden)) {
         assert.equal(g.proxies.length,1);

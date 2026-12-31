@@ -183,14 +183,14 @@ function main(config) {
 // Standard ProxyRules Mihomo profile. Keep generated and live selectors identical.
 function applyVergeRouting(config) {
     const input = config.rules || [];
-    if (input.includes("RULE-SET,Threat,恶意网站") && input.includes("RULE-SET,LS_Proxy,手动选择")) return config;
+    const existing = input.includes("RULE-SET,Threat,恶意网站") && input.includes("RULE-SET,LS_Proxy,手动选择");
     const start = input.indexOf("RULE-SET,AI,AI");
-    if (start < 0 || input[input.length-1] !== "MATCH,选择代理" ||
-        !input.includes("RULE-SET,LS_Proxy,选择代理")) throw Error("Expected a fresh ProxyRules base profile");
+    if (!existing && (start < 0 || input[input.length-1] !== "MATCH,选择代理" ||
+        !input.includes("RULE-SET,LS_Proxy,选择代理"))) throw Error("Expected a fresh ProxyRules base profile");
 
     const manual = "手动选择", direct = "直接连接", fallback = "选择代理";
-    const icon = id => id === "Firebase"
-        ? "https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/Firebase.png"
+    const icon = id => ["Firebase","Sougou","Ehentai"].includes(id)
+        ? "https://cdn.jsdelivr.net/gh/luluape/CustomProxyRuleset@main/Icons/" + id + ".png"
         : "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/" + id + ".png";
     const select = (name,id,proxies) => ({name,icon:icon(id),type:"select",proxies});
     const probe = {url:"https://cp.cloudflare.com/generate_204",interval:300,lazy:true};
@@ -248,14 +248,14 @@ function applyVergeRouting(config) {
         ["消息推送","Firebase","D","push.apple.com push-apple.com mtalk.google.com fcm.googleapis.com fcmregistrations.googleapis.com"],
         ["视频平台","YouTube","M","youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com youtube.googleapis.com vimeo.com vimeocdn.com dailymotion.com dmcdn.net"],
         ["国际流媒体","Netflix","M","netflix.com nflxvideo.net disneyplus.com disney-plus.net dssott.com bamgrid.com primevideo.com amazonvideo.com aiv-cdn.net aiv-delivery.net hbomax.com max.com hbo.com hbomaxcdn.com hulu.com huluim.com iplayer.bbc.co.uk bbciplayer.com"],
-        ["港台媒体","HKMTMedia","M","gamer.com.tw mytvsuper.com viu.tv kktv.me"],
-        ["日本媒体","AbemaTV","M","abema.tv tver.jp dmm.com nicovideo.jp hulu.jp"],
+        ["港台媒体","Taiwan","M","gamer.com.tw mytvsuper.com viu.tv kktv.me"],
+        ["日本媒体","Japan","M","abema.tv tver.jp dmm.com nicovideo.jp hulu.jp"],
         ["国内媒体","DomesticMedia","D","bilibili.com bilivideo.com hdslb.com b23.tv v.qq.com iqiyi.com qiyi.com youku.com"],
         ["音乐服务","Spotify","M","spotify.com scdn.co tidal.com tidalhifi.com soundcloud.com sndcdn.com deezer.com"],
         ["直播平台","Twitch","M","twitch.tv twitchcdn.net ttvnw.net jtvnw.net kick.com"],
         ["短视频","TikTok","M","tiktok.com tiktokcdn.com likee.video kwai.com"],
         ["游戏平台","Game","M","steampowered.com steamcommunity.com steamcontent.com steamchina.com steampipe.akamaized.net dl.steam.clngaa.com dl.steam.ksyna.com st.dl.bscstorage.net epicgames.com epicgames.dev xbox.com xboxlive.com xboxservices.com playstation.com playstation.net playstationnetwork.com nintendo.com nintendo.net nintendo.co.jp battle.net blizzard.com blzstatic.com ea.com origin.com ubisoft.com ubi.com"],
-        ["成人媒体","Pornhub","M","e-hentai.org exhentai.org"],
+        ["成人媒体","Ehentai","M","e-hentai.org exhentai.org"],
         ["国际网盘","Google_Drive","M","dropbox.com dropboxapi.com dropboxusercontent.com mega.nz mega.io box.com mediafire.com"],
         ["国内网盘","Alibaba","D","115.com 115cdn.com 115cdn.net aliyundrive.com alipan.com pan.baidu.com pcs.baidu.com pan.quark.cn"],
         ["下载服务","Download","M","sourceforge.net fosshub.com download.mozilla.org downloads.sourceforge.net"],
@@ -272,7 +272,7 @@ function applyVergeRouting(config) {
         ["在线教育","Bookpedia","M","coursera.org udemy.com edx.org khanacademy.org"],
         ["地图出行","World_Map","M","openstreetmap.org uber.com booking.com airbnb.com"],
         ["广告拦截","AdBlack","R",""],
-        ["隐私保护","Lock","R","data.mistat.xiaomi.com telemetry.microsoft.com vortex.data.microsoft.com"],
+        ["隐私保护","Sougou","R","data.mistat.xiaomi.com telemetry.microsoft.com vortex.data.microsoft.com"],
         ["恶意网站","Blackhole","R",""],
         ["追踪统计","Filter","R","google-analytics.com analytics.google.com app-measurement.com mixpanel.com api.segment.io hotjar.com"],
         ["局域网络","Domestic","D","local lan home.arpa"]
@@ -307,9 +307,23 @@ function applyVergeRouting(config) {
         "Sogou Privacy": "隐私保护",
         "ADBlock": "广告拦截"
     };
+    const legacyIcons = {"AI": "AI", "Telegram": "Telegram", "YouTube": "YouTube", "Netflix": "Netflix", "Spotify": "Spotify", "TikTok": "TikTok", "Steam": "Steam", "Game": "Game", "E-Hentai": "Ehentai", "PornSite": "Pornhub", "US Media": "United_States", "Taiwan Media": "Taiwan", "Japan Media": "Japan", "Global Media": "DomesticMedia", "Apple": "Apple", "Microsoft": "Microsoft", "Google": "Google_Search", "Google FCM": "Firebase", "Sogou Privacy": "Sougou", "ADBlock": "AdBlack"};
+    const regionIcon = id => icon(id).replace("://cdn.","://testingcf.");
+    for (const g of areas) g.icon = g.icon.replace("://cdn.","://testingcf.");
+    if (existing) {
+        // Refresh even when a previous conversion already installed the routing rules.
+        const icons = new Map(panel.map(g=>[g.name,g.icon]));
+        for (const [name,id] of regions) icons.set(name,regionIcon(id));
+        icons.set("其他节点",regionIcon("Global"));
+        icons.set("自动选择",icon("Auto"));
+        icons.set("故障转移",icon("Available"));
+        for (const name of Object.keys(legacyIcons)) icons.set(name,icon(legacyIcons[name]));
+        for (const g of config["proxy-groups"] || []) if (icons.has(g.name)) g.icon=icons.get(g.name);
+        return config;
+    }
     const occupied = new Set((config.proxies || []).map(p=>p.name));
     const aliases = Object.keys(legacy).filter(name=>!occupied.has(name)).map(name=>({
-        name, type:"select", hidden:true, proxies:[legacy[name]]
+        name, type:"select", icon:icon(legacyIcons[name]), hidden:true, proxies:[legacy[name]]
     }));
     config["proxy-groups"] = panel.concat(areas,aliases);
     const providers = Object.assign({},config["rule-providers"]);

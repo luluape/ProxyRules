@@ -2,6 +2,10 @@
 
 标准 [Mihomo 配置与转换脚本](../../Config/Mihomo) 已内置此功能。沿用原订阅地址更新，停用另行加载的旧版 routing.js。使用 Sub-Store 时先更新转换结果。手动选择一个可用节点，再检查改名后的业务组。旧版各子组的不同选择无法自动合并。
 
+## 只刷新图标
+
+更新上游订阅后仍看到旧图标时，可将 [icons.js](icons.js) 作为 Clash Verge Rev 对应订阅的最后一个扩展脚本。已有扩展时单独添加，避免覆盖原逻辑。它只写入已知策略组的 icon 字段，未知组保持原样。标准转换器已内置图标，正常更新时无需额外添加。
+
 ## 旧规则兼容
 
 旧覆写中的 `DOMAIN-SUFFIX,deepseek.com,AI` 可继续使用，AI 会跟随「AI 服务」。20 个旧版基础服务名称通过隐藏的单出口组兼容，支持隐藏的面板仍显示最多 61 个组。若客户端展示隐藏组，只需调整对应的新组。新规则建议直接使用新名称。订阅中已有同名节点时，保留节点名称，旧规则应手动改指新组。
@@ -12,7 +16,7 @@
 - PR_gfw、PR_tld-not-cn 和 LS_Proxy 始终使用「手动选择」。前置专项规则优先。LS_Direct 和 GEOIP CN 走「直接连接」。
 - 每个业务组独立选择。只有指定跟随「选择代理」的组才会随兜底切换。需要直连的本地服务请保留「直接连接」为 DIRECT。
 - 自动选择按延迟选节点，故障转移按可用性切换。地区覆盖香港、台湾、新加坡、日本、美国、韩国、英国、德国及其他。测速间隔 300 秒，按需触发。其他地区手动选择。
-- 5 个基础组、47 个业务及过滤组、9 个地区组，完整面板共 61 组。转换脚本按可见节点及 threshold 过滤地区。只有家宽等排除节点时保留手动选择。静态 YAML 或动态代理提供方缺少完整节点清单，会保留地区入口。彩色图标沿用 [Koolson/Qure](https://github.com/Koolson/Qure/tree/master/IconSet/Color)，消息推送沿用 [CustomProxyRuleset](https://github.com/luluape/CustomProxyRuleset/blob/main/Icons/Firebase.png) 的 Firebase 图标。
+- 5 个基础组、47 个业务及过滤组、9 个地区组，完整面板共 61 组。转换脚本按可见节点及 threshold 过滤地区。只有家宽等排除节点时保留手动选择。静态 YAML 或动态代理提供方缺少完整节点清单，会保留地区入口。彩色图标沿用 [Koolson/Qure](https://github.com/Koolson/Qure/tree/master/IconSet/Color)，消息推送、隐私保护和成人媒体沿用 [CustomProxyRuleset](https://github.com/luluape/CustomProxyRuleset/blob/main/Icons/Firebase.png) 所在图标库的 Firebase、Sougou 和 Ehentai 图标。
 
 ## 业务组和默认出口
 
